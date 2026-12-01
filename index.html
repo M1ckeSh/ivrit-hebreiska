@@ -36,7 +36,7 @@ select{width:100%;border:1px solid #30415b;border-radius:13px;padding:13px;backg
 </div>
 
 <section id="home" class="view active">
-  <div class="tag">Din resa börjar här</div><h1>Shalom! שלום</h1><p class="sub">Ordlista: <strong>250 A1-poster</strong> · modern israelisk hebreiska</p><p class="lead">Bygg ditt hebreiska ordförråd med 250 A1-ord.</p>
+  <div class="tag">Din resa börjar här</div><h1>Shalom! שלום</h1><p class="sub" id="vocabSummary">Ordlista: uppdaterar… · modern israelisk hebreiska</p><p class="lead">Bygg ditt hebreiska ordförråd steg för steg.</p>
   <div class="panel">
     <div class="topline"><strong>Dagens mål</strong><span class="sub" id="dailyCount">0 av 10 minuter</span></div>
     <div class="progress"><div id="dailyBar"></div></div>
@@ -46,7 +46,7 @@ select{width:100%;border:1px solid #30415b;border-radius:13px;padding:13px;backg
     </div>
     <button class="primary" style="margin-top:16px" onclick="startStudy()">Börja dagens pass →</button>
   </div>
-  <div class="panel"><div class="topline"><strong>Fortsätt där du slutade</strong><span class="pill">A1 · 250 ord</span></div><p class="muted" style="margin-bottom:0">Träna både igenkänning och aktivt minne med hebreiska bokstäver. Du får se hebreiska bokstäver och svensk betydelse.</p></div>
+  <div class="panel"><div class="topline"><strong>Fortsätt där du slutade</strong><span class="pill" id="homeLevelCount">A1</span></div><p class="muted" style="margin-bottom:0">Träna både igenkänning och aktivt minne med hebreiska bokstäver. Du får se hebreiska bokstäver och svensk betydelse.</p></div>
   <div class="panel"><div class="tag">Dagens tips</div><strong>Försök säga ordet högt.</strong><p class="muted" style="margin-bottom:0">Att både se och uttala ett nytt ord hjälper dig att minnas det.</p></div>
 </section>
 
@@ -2113,11 +2113,492 @@ const a1Extra = [
   }
 ];
 words.push(...a1Extra);
+// Additional curated vocabulary across A1–B2.
+const expandedWords = [
+  {
+    "he": "להחליט",
+    "sv": "att bestämma",
+    "theme": "Vanliga verb",
+    "ex": "צריך להחליט היום",
+    "exsv": "Vi måste bestämma idag",
+    "level": "A2"
+  },
+  {
+    "he": "להצליח",
+    "sv": "att lyckas",
+    "theme": "Vanliga verb",
+    "ex": "היא הצליחה במבחן",
+    "exsv": "Hon lyckades på provet",
+    "level": "A2"
+  },
+  {
+    "he": "להרגיש",
+    "sv": "att känna / må",
+    "theme": "Känslor & hälsa",
+    "ex": "אני מרגיש טוב היום",
+    "exsv": "Jag mår bra idag",
+    "level": "A2"
+  },
+  {
+    "he": "להזמין",
+    "sv": "att beställa / bjuda in",
+    "theme": "Mat & restaurang",
+    "ex": "אנחנו רוצים להזמין שולחן",
+    "exsv": "Vi vill boka ett bord",
+    "level": "A2"
+  },
+  {
+    "he": "להסביר",
+    "sv": "att förklara",
+    "theme": "Samtal & kommunikation",
+    "ex": "אפשר להסביר שוב?",
+    "exsv": "Kan du förklara igen?",
+    "level": "A2"
+  },
+  {
+    "he": "להתחיל",
+    "sv": "att börja",
+    "theme": "Vanliga verb",
+    "ex": "השיעור מתחיל בשעה תשע",
+    "exsv": "Lektionen börjar klockan nio",
+    "level": "A2"
+  },
+  {
+    "he": "להמשיך",
+    "sv": "att fortsätta",
+    "theme": "Vanliga verb",
+    "ex": "אנחנו יכולים להמשיך מחר",
+    "exsv": "Vi kan fortsätta imorgon",
+    "level": "A2"
+  },
+  {
+    "he": "להפסיק",
+    "sv": "att sluta / avbryta",
+    "theme": "Vanliga verb",
+    "ex": "צריך להפסיק עכשיו",
+    "exsv": "Vi måste sluta nu",
+    "level": "A2"
+  },
+  {
+    "he": "אפשרות",
+    "sv": "möjlighet / alternativ",
+    "theme": "Abstrakta begrepp",
+    "ex": "יש אפשרות אחרת",
+    "exsv": "Det finns ett annat alternativ",
+    "level": "A2"
+  },
+  {
+    "he": "החלטה",
+    "sv": "beslut",
+    "theme": "Abstrakta begrepp",
+    "ex": "זו החלטה קשה",
+    "exsv": "Det är ett svårt beslut",
+    "level": "A2"
+  },
+  {
+    "he": "שאלה",
+    "sv": "fråga",
+    "theme": "Samtal & kommunikation",
+    "ex": "יש לי שאלה חשובה",
+    "exsv": "Jag har en viktig fråga",
+    "level": "A2"
+  },
+  {
+    "he": "תשובה",
+    "sv": "svar",
+    "theme": "Samtal & kommunikation",
+    "ex": "אני מחכה לתשובה",
+    "exsv": "Jag väntar på ett svar",
+    "level": "A2"
+  },
+  {
+    "he": "לפעמים",
+    "sv": "ibland",
+    "theme": "Tid & planering",
+    "ex": "לפעמים אני עובד מהבית",
+    "exsv": "Ibland arbetar jag hemifrån",
+    "level": "A2"
+  },
+  {
+    "he": "בדרך כלל",
+    "sv": "vanligtvis",
+    "theme": "Tid & planering",
+    "ex": "בדרך כלל אנחנו אוכלים בבית",
+    "exsv": "Vanligtvis äter vi hemma",
+    "level": "A2"
+  },
+  {
+    "he": "כמעט",
+    "sv": "nästan",
+    "theme": "Frågor & småord",
+    "ex": "כמעט סיימתי",
+    "exsv": "Jag är nästan klar",
+    "level": "A2"
+  },
+  {
+    "he": "בגלל",
+    "sv": "på grund av",
+    "theme": "Frågor & småord",
+    "ex": "נשארתי בבית בגלל הגשם",
+    "exsv": "Jag stannade hemma på grund av regnet",
+    "level": "A2"
+  },
+  {
+    "he": "למרות",
+    "sv": "trots",
+    "theme": "Frågor & småord",
+    "ex": "יצאנו למרות הקור",
+    "exsv": "Vi gick ut trots kylan",
+    "level": "A2"
+  },
+  {
+    "he": "מוכן",
+    "sv": "redo / beredd",
+    "theme": "Beskrivningar",
+    "ex": "אני מוכן לצאת",
+    "exsv": "Jag är redo att gå",
+    "level": "A2"
+  },
+  {
+    "he": "אפשרי",
+    "sv": "möjlig",
+    "theme": "Beskrivningar",
+    "ex": "זה אפשרי בהחלט",
+    "exsv": "Det är absolut möjligt",
+    "level": "A2"
+  },
+  {
+    "he": "השפעה",
+    "sv": "påverkan / effekt",
+    "theme": "Samhälle & abstrakta begrepp",
+    "ex": "למילים יש השפעה גדולה",
+    "exsv": "Ord har stor påverkan",
+    "level": "B1"
+  },
+  {
+    "he": "סביבה",
+    "sv": "miljö / omgivning",
+    "theme": "Samhälle & natur",
+    "ex": "חשוב לשמור על הסביבה",
+    "exsv": "Det är viktigt att skydda miljön",
+    "level": "B1"
+  },
+  {
+    "he": "התנהגות",
+    "sv": "beteende",
+    "theme": "Människor & relationer",
+    "ex": "ההתנהגות שלו השתנתה",
+    "exsv": "Hans beteende förändrades",
+    "level": "B1"
+  },
+  {
+    "he": "מערכת",
+    "sv": "system",
+    "theme": "Arbete & samhälle",
+    "ex": "המערכת עובדת היטב",
+    "exsv": "Systemet fungerar bra",
+    "level": "B1"
+  },
+  {
+    "he": "תהליך",
+    "sv": "process",
+    "theme": "Arbete & samhälle",
+    "ex": "זה תהליך ארוך",
+    "exsv": "Det är en lång process",
+    "level": "B1"
+  },
+  {
+    "he": "מטרה",
+    "sv": "mål / syfte",
+    "theme": "Arbete & studier",
+    "ex": "המטרה שלנו ברורה",
+    "exsv": "Vårt mål är tydligt",
+    "level": "B1"
+  },
+  {
+    "he": "יתרון",
+    "sv": "fördel",
+    "theme": "Abstrakta begrepp",
+    "ex": "לשיטה הזאת יש יתרון",
+    "exsv": "Den här metoden har en fördel",
+    "level": "B1"
+  },
+  {
+    "he": "חיסרון",
+    "sv": "nackdel",
+    "theme": "Abstrakta begrepp",
+    "ex": "יש גם חיסרון אחד",
+    "exsv": "Det finns också en nackdel",
+    "level": "B1"
+  },
+  {
+    "he": "להשפיע",
+    "sv": "att påverka",
+    "theme": "Vanliga verb",
+    "ex": "ההחלטה תשפיע על כולם",
+    "exsv": "Beslutet kommer att påverka alla",
+    "level": "B1"
+  },
+  {
+    "he": "להשוות",
+    "sv": "att jämföra",
+    "theme": "Vanliga verb",
+    "ex": "כדאי להשוות בין האפשרויות",
+    "exsv": "Det är värt att jämföra alternativen",
+    "level": "B1"
+  },
+  {
+    "he": "להתמודד",
+    "sv": "att hantera / klara av",
+    "theme": "Vanliga verb",
+    "ex": "צריך להתמודד עם הקושי",
+    "exsv": "Man måste hantera svårigheten",
+    "level": "B1"
+  },
+  {
+    "he": "להציע",
+    "sv": "att föreslå / erbjuda",
+    "theme": "Vanliga verb",
+    "ex": "אני רוצה להציע רעיון",
+    "exsv": "Jag vill föreslå en idé",
+    "level": "B1"
+  },
+  {
+    "he": "להימנע",
+    "sv": "att undvika",
+    "theme": "Vanliga verb",
+    "ex": "כדאי להימנע מטעויות",
+    "exsv": "Det är bra att undvika misstag",
+    "level": "B1"
+  },
+  {
+    "he": "בינתיים",
+    "sv": "under tiden / tills vidare",
+    "theme": "Tid & planering",
+    "ex": "בינתיים נחכה כאן",
+    "exsv": "Under tiden väntar vi här",
+    "level": "B1"
+  },
+  {
+    "he": "במיוחד",
+    "sv": "särskilt",
+    "theme": "Frågor & småord",
+    "ex": "אני אוהב במיוחד מוזיקה",
+    "exsv": "Jag tycker särskilt mycket om musik",
+    "level": "B1"
+  },
+  {
+    "he": "למעשה",
+    "sv": "i själva verket",
+    "theme": "Frågor & småord",
+    "ex": "למעשה, זה פשוט מאוד",
+    "exsv": "I själva verket är det mycket enkelt",
+    "level": "B1"
+  },
+  {
+    "he": "מצד אחד",
+    "sv": "å ena sidan",
+    "theme": "Samtal & argumentation",
+    "ex": "מצד אחד זה יקר",
+    "exsv": "Å ena sidan är det dyrt",
+    "level": "B1"
+  },
+  {
+    "he": "מצד שני",
+    "sv": "å andra sidan",
+    "theme": "Samtal & argumentation",
+    "ex": "מצד שני, האיכות טובה",
+    "exsv": "Å andra sidan är kvaliteten bra",
+    "level": "B1"
+  },
+  {
+    "he": "עמדה",
+    "sv": "ståndpunkt / position",
+    "theme": "Samhälle & abstrakta begrepp",
+    "ex": "הוא הסביר את העמדה שלו",
+    "exsv": "Han förklarade sin ståndpunkt",
+    "level": "B1"
+  },
+  {
+    "he": "מקור",
+    "sv": "källa / ursprung",
+    "theme": "Samhälle & abstrakta begrepp",
+    "ex": "מה המקור של המידע?",
+    "exsv": "Vad är källan till informationen?",
+    "level": "B1"
+  },
+  {
+    "he": "מורכב",
+    "sv": "komplex / komplicerad",
+    "theme": "Abstrakta begrepp",
+    "ex": "מדובר בנושא מורכב",
+    "exsv": "Det handlar om ett komplext ämne",
+    "level": "B2"
+  },
+  {
+    "he": "משמעותי",
+    "sv": "betydelsefull / avsevärd",
+    "theme": "Abstrakta begrepp",
+    "ex": "חל שינוי משמעותי",
+    "exsv": "En betydande förändring ägde rum",
+    "level": "B2"
+  },
+  {
+    "he": "השלכה",
+    "sv": "konsekvens / följd",
+    "theme": "Samhälle & abstrakta begrepp",
+    "ex": "צריך לחשוב על ההשלכות",
+    "exsv": "Man måste tänka på konsekvenserna",
+    "level": "B2"
+  },
+  {
+    "he": "מודעות",
+    "sv": "medvetenhet",
+    "theme": "Samhälle & abstrakta begrepp",
+    "ex": "המודעות לנושא גדלה",
+    "exsv": "Medvetenheten om ämnet ökade",
+    "level": "B2"
+  },
+  {
+    "he": "תפיסה",
+    "sv": "uppfattning / synsätt",
+    "theme": "Abstrakta begrepp",
+    "ex": "התפיסה הזאת השתנתה עם הזמן",
+    "exsv": "Den här uppfattningen förändrades med tiden",
+    "level": "B2"
+  },
+  {
+    "he": "גישור",
+    "sv": "medling / överbryggande",
+    "theme": "Samhälle & relationer",
+    "ex": "גישור יכול לעזור לפתור סכסוך",
+    "exsv": "Medling kan hjälpa till att lösa en konflikt",
+    "level": "B2"
+  },
+  {
+    "he": "הסתייגות",
+    "sv": "reservation / invändning",
+    "theme": "Samtal & argumentation",
+    "ex": "יש לי הסתייגות אחת",
+    "exsv": "Jag har en invändning",
+    "level": "B2"
+  },
+  {
+    "he": "להעמיק",
+    "sv": "att fördjupa",
+    "theme": "Vanliga verb",
+    "ex": "חשוב להעמיק את הידע",
+    "exsv": "Det är viktigt att fördjupa kunskapen",
+    "level": "B2"
+  },
+  {
+    "he": "להעריך",
+    "sv": "att uppskatta / bedöma",
+    "theme": "Vanliga verb",
+    "ex": "קשה להעריך את התוצאה",
+    "exsv": "Det är svårt att bedöma resultatet",
+    "level": "B2"
+  },
+  {
+    "he": "להסתמך",
+    "sv": "att förlita sig på / basera sig på",
+    "theme": "Vanliga verb",
+    "ex": "אסור להסתמך רק על מקור אחד",
+    "exsv": "Man får inte förlita sig på bara en källa",
+    "level": "B2"
+  },
+  {
+    "he": "להדגיש",
+    "sv": "att betona",
+    "theme": "Vanliga verb",
+    "ex": "אני רוצה להדגיש נקודה חשובה",
+    "exsv": "Jag vill betona en viktig punkt",
+    "level": "B2"
+  },
+  {
+    "he": "להטיל ספק",
+    "sv": "att ifrågasätta / tvivla på",
+    "theme": "Samtal & argumentation",
+    "ex": "אפשר להטיל ספק במסקנה הזאת",
+    "exsv": "Man kan ifrågasätta den här slutsatsen",
+    "level": "B2"
+  },
+  {
+    "he": "בדיעבד",
+    "sv": "i efterhand",
+    "theme": "Tid & planering",
+    "ex": "בדיעבד זו הייתה החלטה נכונה",
+    "exsv": "I efterhand var det ett rätt beslut",
+    "level": "B2"
+  },
+  {
+    "he": "לכאורה",
+    "sv": "till synes / skenbart",
+    "theme": "Frågor & småord",
+    "ex": "לכאורה אין בעיה",
+    "exsv": "Till synes finns det inget problem",
+    "level": "B2"
+  },
+  {
+    "he": "בהתאם לכך",
+    "sv": "i enlighet med detta / följaktligen",
+    "theme": "Samtal & argumentation",
+    "ex": "בהתאם לכך שינינו את התוכנית",
+    "exsv": "I enlighet med detta ändrade vi planen",
+    "level": "B2"
+  },
+  {
+    "he": "אף על פי כן",
+    "sv": "trots detta / likväl",
+    "theme": "Samtal & argumentation",
+    "ex": "אף על פי כן, הוא המשיך",
+    "exsv": "Trots detta fortsatte han",
+    "level": "B2"
+  },
+  {
+    "he": "סוגיה",
+    "sv": "frågeställning / sakfråga",
+    "theme": "Samhälle & abstrakta begrepp",
+    "ex": "זו סוגיה חשובה לדיון",
+    "exsv": "Det är en viktig fråga att diskutera",
+    "level": "B2"
+  },
+  {
+    "he": "מגמה",
+    "sv": "trend / tendens",
+    "theme": "Samhälle & abstrakta begrepp",
+    "ex": "אפשר לזהות מגמה חדשה",
+    "exsv": "Det går att identifiera en ny trend",
+    "level": "B2"
+  },
+  {
+    "he": "אילוץ",
+    "sv": "begränsning / tvångsomständighet",
+    "theme": "Arbete & samhälle",
+    "ex": "פעלנו תחת אילוץ של זמן",
+    "exsv": "Vi arbetade under tidspress",
+    "level": "B2"
+  },
+  {
+    "he": "עקביות",
+    "sv": "konsekvens / konsekventhet",
+    "theme": "Abstrakta begrepp",
+    "ex": "עקביות חשובה בלמידה",
+    "exsv": "Konsekvens är viktigt i lärandet",
+    "level": "B2"
+  }
+];
+words.push(...expandedWords);
+
 // Tematiska nivåer för den kvalitetssäkrade startordlistan.
 const themeAliases={ 'Hälsningar':'Vardag & hälsningar','Vanliga ord':'Vardag & hälsningar','Mat & dryck':'Mat & restaurang','Hemmet':'Hem & familj','Familj':'Hem & familj','Relationer':'Vänner & relationer','Tid':'Tid & planering','Beskrivningar':'Beskrivningar','Verb':'Vanliga verb','Frågeord':'Samtal & frågor' };
 const levelFor=w => w.level || 'A1';
 words.forEach(w=>{w.theme=w.theme||themeAliases[w.cat]||w.cat;w.level=levelFor(w)});
 const themes=[...new Set(words.map(w=>w.theme))].sort((a,b)=>a.localeCompare(b,'sv'));
+const levelCounts=['A1','A2','B1','B2'].map(l=>l+' '+words.filter(w=>w.level===l).length).join(' · ');
+document.getElementById('vocabSummary').innerHTML='Ordlista: <strong>'+words.length+' poster</strong> · '+levelCounts+' · modern israelisk hebreiska';
+document.getElementById('homeLevelCount').textContent=words.length+' poster totalt';
+
 let studyDeck=[], studyPos=0;
 let state=JSON.parse(localStorage.getItem('ivrit-v1')||'null')||{known:[],review:[],seen:[],sessions:0,correct:0,answered:0,day:'',minutes:0};
 function save(){localStorage.setItem('ivrit-v1',JSON.stringify(state));updateStats()}
