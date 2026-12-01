@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172f35">
+<title>Ivrit – lär dig hebreiska</title>
+<style>
+:root{--ink:#172f35;--muted:#647579;--paper:#f5f4ef;--card:#fff;--line:#e4e6df;--green:#b9dfc9;--green2:#e7f3eb;--gold:#e8c879;--red:#b9584d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:560px;margin:0 auto;min-height:100vh;padding:env(safe-area-inset-top) 18px calc(88px + env(safe-area-inset-bottom))}
+header{padding:24px 2px 18px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:23px;letter-spacing:-.7px}.brand span{color:#668879}.sub{color:var(--muted);font-size:13px}
+.pill{background:var(--green2);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700}
+h1{font-size:27px;line-height:1.15;letter-spacing:-.8px;margin:8px 0}.lead{color:var(--muted);margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #172f3508}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f7f8f4;border-radius:15px;padding:14px}.num{font-size:25px;font-weight:800}.stat small{display:block;color:var(--muted);font-size:12px}
+.progress{height:9px;background:#e8ebe5;border-radius:9px;overflow:hidden;margin:10px 0 4px}.progress>div{height:100%;width:0;background:#79a98c;border-radius:9px;transition:width .25s}
+.primary,.secondary,.choice{border:0;border-radius:14px;padding:14px 16px;font-weight:700}.primary{background:var(--ink);color:#fff;width:100%}.secondary{background:var(--green2);color:var(--ink)}.choice{width:100%;background:#fff;border:1px solid var(--line);text-align:left;margin:6px 0;font-weight:600}.choice:active,.secondary:active,.primary:active{transform:scale(.99)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff0;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;z-index:5}.nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:7px 10px;border-radius:12px;min-width:65px}.nav button b{display:block;font-size:19px;font-weight:500}.nav button.active{background:var(--green2);color:var(--ink);font-weight:800}
+.view{display:none}.view.active{display:block}
+.hebrew{font-size:48px;line-height:1.3;direction:rtl;text-align:center;font-weight:700;margin:16px 0 4px}.translit{text-align:center;color:#648273;font-size:18px;font-weight:650}.meaning{text-align:center;font-size:22px;font-weight:750;margin:12px 0}
+.example{background:#f7f8f4;border-radius:14px;padding:12px;margin:16px 0;text-align:center}.example .he{font-size:22px;direction:rtl}.example small{color:var(--muted)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.tag{font-size:11px;color:#668879;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+.feedback{padding:12px;border-radius:12px;margin:10px 0;font-weight:650}.good{background:var(--green2);color:#28613e}.bad{background:#f9eae7;color:#9b4037}
+input{width:100%;border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff;margin:8px 0;color:var(--ink)}
+.listitem{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:10px}.listitem:last-child{border:0}.listitem .he{font-size:23px;direction:rtl}.smallbtn{border:0;background:var(--green2);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700}
+.muted{color:var(--muted)}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center}
+@media(min-width:600px){body{padding:20px 0}.app{min-height:calc(100vh - 40px);border-radius:24px;background:var(--paper)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">ivrit <span>עברית</span></div><div class="sub">Lite hebreiska, lite varje dag.</div></div><div class="pill">10 MIN / DAG</div></header>
+
+<section id="home" class="view active">
+  <div class="tag">Din resa börjar här</div><h1>Shalom! שלום</h1><p class="lead">Bygg ditt hebreiska ordförråd, ett ord i taget.</p>
+  <div class="panel">
+    <div class="topline"><strong>Dagens mål</strong><span class="sub" id="dailyCount">0 av 10 minuter</span></div>
+    <div class="progress"><div id="dailyBar"></div></div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="learnedCount">0</div><small>Ord du kan</small></div>
+      <div class="stat"><div class="num" id="reviewCount">0</div><small>Att repetera</small></div>
+    </div>
+    <button class="primary" style="margin-top:16px" onclick="startStudy()">Börja dagens pass →</button>
+  </div>
+  <div class="panel"><div class="topline"><strong>Fortsätt där du slutade</strong><span class="pill">Nivå A1–A2</span></div><p class="muted" style="margin-bottom:0">Träna både igenkänning och aktivt minne. Du får se hebreiska bokstäver, uttal och svensk betydelse.</p></div>
+  <div class="panel"><div class="tag">Dagens tips</div><strong>Försök säga ordet högt.</strong><p class="muted" style="margin-bottom:0">Att både se och uttala ett nytt ord hjälper dig att minnas det.</p></div>
+</section>
+
+<section id="learn" class="view">
+  <div class="tag">Lär dig nya ord</div><h1>Ord för vardagen</h1><p class="lead">Vänd kortet och testa vad du minns.</p>
+  <div class="panel" id="flashPanel">
+    <div class="topline"><span class="tag" id="wordCategory">HÄLSNINGAR</span><span class="sub" id="wordIndex">1 / 20</span></div>
+    <div class="hebrew" id="wordHebrew">שלום</div><div class="translit" id="wordTranslit">shalom</div>
+    <div id="wordAnswer" class="hidden"><div class="meaning" id="wordMeaning">hej / fred</div><div class="example"><div class="he" id="wordExampleHe">שלום, מה שלומך?</div><small id="wordExampleSv">Hej, hur mår du?</small></div></div>
+    <button class="primary" id="revealBtn" onclick="revealWord()">Visa betydelse</button>
+    <div class="row hidden" id="rateBtns" style="margin-top:10px"><button class="secondary" onclick="rateWord(false)">Behöver öva</button><button class="primary" onclick="rateWord(true)">Kan det ✓</button></div>
+  </div>
+  <div class="row"><button class="secondary" onclick="prevWord()">← Föregående</button><button class="secondary" onclick="nextWord()">Nästa →</button></div>
+</section>
+
+<section id="practice" class="view">
+  <div class="tag">Aktiv träning</div><h1>Testa dig själv</h1><p class="lead">Blanda frågetyper för att verkligen lära dig orden.</p>
+  <div class="panel">
+    <div class="topline"><span class="tag" id="quizMode">HEBREISKA → SVENSKA</span><span class="sub" id="quizProgress">Fråga 1</span></div>
+    <div class="hebrew" id="quizPrompt">תודה</div><div class="translit" id="quizTranslit">todah</div>
+    <div id="quizChoices"></div>
+    <div id="quizFeedback"></div>
+    <button class="primary hidden" id="nextQuiz" onclick="newQuestion()">Nästa fråga →</button>
+  </div>
+  <div class="row"><button class="secondary" onclick="setQuizMode('he-sv')">Hebreiska → svenska</button><button class="secondary" onclick="setQuizMode('sv-he')">Svenska → hebreiska</button></div>
+  <div class="panel"><div class="tag">Skrivövning</div><strong id="typeQuestion">Skriv det hebreiska ordet för ”tack”.</strong><input id="typeInput" placeholder="Skriv med hebreiska bokstäver" dir="rtl"><button class="secondary" style="width:100%" onclick="checkTyping()">Kontrollera svar</button><div id="typeFeedback"></div></div>
+</section>
+
+<section id="review" class="view">
+  <div class="tag">Repetera</div><h1>Repetition</h1><p class="lead">Ord du markerat som svåra samlas här.</p>
+  <div class="panel"><div class="topline"><strong>Din repetitionslista</strong><span class="pill" id="reviewPill">0 ord</span></div><div id="reviewList" class="muted" style="margin-top:10px">Inga ord ännu. Markera ord som svåra under inlärningen.</div></div>
+</section>
+
+<section id="stats" class="view">
+  <div class="tag">Din utveckling</div><h1>Statistik</h1><p class="lead">Små pass blir stora framsteg över tid.</p>
+  <div class="panel stats"><div class="stat"><div class="num" id="statSeen">0</div><small>Ord du tränat</small></div><div class="stat"><div class="num" id="statKnown">0</div><small>Ord du kan</small></div><div class="stat"><div class="num" id="statSessions">0</div><small>Träningspass</small></div><div class="stat"><div class="num" id="statAccuracy">–</div><small>Rätt på quiz</small></div></div>
+  <div class="panel"><strong>Kom ihåg</strong><p class="muted">Dina framsteg sparas på den här enheten. Om du rensar webbläsarens webbplatsdata kan de försvinna.</p><button class="secondary" onclick="if(confirm('Vill du nollställa alla framsteg?')){localStorage.removeItem('ivrit-v1');location.reload()}">Nollställ framsteg</button></div>
+</section>
+</div>
+<nav class="nav">
+<button class="active" data-view="home" onclick="showView('home',this)"><b>⌂</b>Hem</button>
+<button data-view="learn" onclick="showView('learn',this)"><b>▤</b>Lär dig</button>
+<button data-view="practice" onclick="showView('practice',this)"><b>✓</b>Träna</button>
+<button data-view="review" onclick="showView('review',this)"><b>↻</b>Repetera</button>
+<button data-view="stats" onclick="showView('stats',this)"><b>▥</b>Statistik</button>
+</nav>
+<script>
+const words = [
+{he:"שלום",tr:"shalom",sv:"hej / fred",cat:"Hälsningar",ex:"שלום, מה שלומך?",exsv:"Hej, hur mår du?"},
+{he:"תודה",tr:"todah",sv:"tack",cat:"Hälsningar",ex:"תודה רבה",exsv:"Tack så mycket"},
+{he:"בבקשה",tr:"bevakasha",sv:"varsågod / snälla",cat:"Hälsningar",ex:"בבקשה, שב",exsv:"Varsågod, sitt"},
+{he:"כן",tr:"ken",sv:"ja",cat:"Vanliga ord",ex:"כן, תודה",exsv:"Ja, tack"},
+{he:"לא",tr:"lo",sv:"nej / inte",cat:"Vanliga ord",ex:"לא, תודה",exsv:"Nej, tack"},
+{he:"סליחה",tr:"slicha",sv:"ursäkta / förlåt",cat:"Hälsningar",ex:"סליחה, איפה השירותים?",exsv:"Ursäkta, var är toaletten?"},
+{he:"מים",tr:"mayim",sv:"vatten",cat:"Mat & dryck",ex:"אני רוצה מים",exsv:"Jag vill ha vatten"},
+{he:"קפה",tr:"kafe",sv:"kaffe",cat:"Mat & dryck",ex:"קפה בבקשה",exsv:"Kaffe, tack"},
+{he:"לחם",tr:"lechem",sv:"bröd",cat:"Mat & dryck",ex:"אני אוהב לחם",exsv:"Jag tycker om bröd"},
+{he:"בית",tr:"bayit",sv:"hus / hem",cat:"Hemmet",ex:"זה הבית שלי",exsv:"Det här är mitt hem"},
+{he:"משפחה",tr:"mishpacha",sv:"familj",cat:"Familj",ex:"המשפחה שלי",exsv:"Min familj"},
+{he:"אמא",tr:"ima",sv:"mamma",cat:"Familj",ex:"אמא בבית",exsv:"Mamma är hemma"},
+{he:"אבא",tr:"aba",sv:"pappa",cat:"Familj",ex:"אבא כאן",exsv:"Pappa är här"},
+{he:"ילד",tr:"yeled",sv:"pojke / barn",cat:"Familj",ex:"הילד קטן",exsv:"Pojken är liten"},
+{he:"ילדה",tr:"yalda",sv:"flicka",cat:"Familj",ex:"הילדה כאן",exsv:"Flickan är här"},
+{he:"חבר",tr:"chaver",sv:"vän (man)",cat:"Relationer",ex:"הוא חבר טוב",exsv:"Han är en bra vän"},
+{he:"חברה",tr:"chavera",sv:"vän (kvinna)",cat:"Relationer",ex:"היא חברה טובה",exsv:"Hon är en bra vän"},
+{he:"יום",tr:"yom",sv:"dag",cat:"Tid",ex:"יום טוב",exsv:"Ha en bra dag"},
+{he:"לילה",tr:"layla",sv:"natt",cat:"Tid",ex:"לילה טוב",exsv:"God natt"},
+{he:"היום",tr:"hayom",sv:"idag",cat:"Tid",ex:"היום יום טוב",exsv:"Idag är en bra dag"},
+{he:"מחר",tr:"machar",sv:"imorgon",cat:"Tid",ex:"נתראה מחר",exsv:"Vi ses imorgon"},
+{he:"טוב",tr:"tov",sv:"bra / god",cat:"Beskrivningar",ex:"הכול טוב",exsv:"Allt är bra"},
+{he:"גדול",tr:"gadol",sv:"stor",cat:"Beskrivningar",ex:"בית גדול",exsv:"Ett stort hus"},
+{he:"קטן",tr:"katan",sv:"liten",cat:"Beskrivningar",ex:"ילד קטן",exsv:"Ett litet barn"},
+{he:"רוצה",tr:"rotze / rotza",sv:"vill (man / kvinna)",cat:"Verb",ex:"אני רוצה קפה",exsv:"Jag vill ha kaffe"},
+{he:"יודע",tr:"yodea",sv:"vet / kan (man)",cat:"Verb",ex:"אני יודע",exsv:"Jag vet"},
+{he:"אוהב",tr:"ohev",sv:"tycker om / älskar (man)",cat:"Verb",ex:"אני אוהב מוזיקה",exsv:"Jag tycker om musik"},
+{he:"הולך",tr:"holech",sv:"går (man)",cat:"Verb",ex:"אני הולך הביתה",exsv:"Jag går hem"},
+{he:"איפה",tr:"eifo",sv:"var?",cat:"Frågeord",ex:"איפה הבית?",exsv:"Var är huset?"},
+{he:"מה",tr:"ma",sv:"vad?",cat:"Frågeord",ex:"מה זה?",exsv:"Vad är det?"}
+];
+let state=JSON.parse(localStorage.getItem('ivrit-v1')||'null')||{known:[],review:[],seen:[],sessions:0,correct:0,answered:0,day:'',minutes:0};
+function save(){localStorage.setItem('ivrit-v1',JSON.stringify(state));updateStats()}
+function today(){return new Date().toISOString().slice(0,10)}
+function updateStats(){
+ document.getElementById('learnedCount').textContent=state.known.length;
+ document.getElementById('reviewCount').textContent=state.review.length;
+ document.getElementById('reviewPill').textContent=state.review.length+' ord';
+ document.getElementById('dailyCount').textContent=(state.day===today()?state.minutes:0)+' av 10 minuter';
+ document.getElementById('dailyBar').style.width=Math.min(100,(state.day===today()?state.minutes:0)*10)+'%';
+ document.getElementById('statSeen').textContent=state.seen.length;
+ document.getElementById('statKnown').textContent=state.known.length;
+ document.getElementById('statSessions').textContent=state.sessions;
+ document.getElementById('statAccuracy').textContent=state.answered?Math.round(state.correct/state.answered*100)+'%':'–';
+ renderReview();
+}
+function showView(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));(btn||document.querySelector('[data-view="'+id+'"]')).classList.add('active')}
+let wi=0,revealed=false;
+function renderWord(){let w=words[wi];document.getElementById('wordCategory').textContent=w.cat;document.getElementById('wordIndex').textContent=(wi+1)+' / '+words.length;document.getElementById('wordHebrew').textContent=w.he;document.getElementById('wordTranslit').textContent=w.tr;document.getElementById('wordMeaning').textContent=w.sv;document.getElementById('wordExampleHe').textContent=w.ex;document.getElementById('wordExampleSv').textContent=w.exsv;document.getElementById('wordAnswer').classList.add('hidden');document.getElementById('rateBtns').classList.add('hidden');document.getElementById('revealBtn').classList.remove('hidden');revealed=false}
+function revealWord(){document.getElementById('wordAnswer').classList.remove('hidden');document.getElementById('rateBtns').classList.remove('hidden');document.getElementById('revealBtn').classList.add('hidden');revealed=true}
+function rateWord(known){let w=words[wi];if(!state.seen.includes(w.he))state.seen.push(w.he);state.review=state.review.filter(x=>x!==w.he);state.known=state.known.filter(x=>x!==w.he);if(known)state.known.push(w.he);else state.review.push(w.he);if(state.day!==today()){state.day=today();state.minutes=0}state.minutes=Math.min(10,state.minutes+1);save();nextWord()}
+function nextWord(){wi=(wi+1)%words.length;renderWord()}function prevWord(){wi=(wi-1+words.length)%words.length;renderWord()}
+function startStudy(){showView('learn');state.sessions++;save();renderWord()}
+let mode='he-sv',current=null,answered=false;
+function setQuizMode(m){mode=m;newQuestion()}
+function newQuestion(){
+ answered=false;document.getElementById('quizFeedback').innerHTML='';document.getElementById('nextQuiz').classList.add('hidden');
+ current=words[Math.floor(Math.random()*words.length)];
+ document.getElementById('quizMode').textContent=mode==='he-sv'?'HEBREISKA → SVENSKA':'SVENSKA → HEBREISKA';
+ document.getElementById('quizProgress').textContent='Blanda och repetera';
+ document.getElementById('quizPrompt').textContent=mode==='he-sv'?current.he:current.sv;
+ document.getElementById('quizPrompt').style.direction=mode==='he-sv'?'rtl':'ltr';
+ document.getElementById('quizTranslit').textContent=mode==='he-sv'?current.tr:'Välj rätt hebreiska ord';
+ let opts=[current];while(opts.length<4){let x=words[Math.floor(Math.random()*words.length)];if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);
+ document.getElementById('quizChoices').innerHTML=opts.map(w=>`<button class="choice" onclick="answerQuiz('${w.he}')">${mode==='he-sv'?w.sv:w.he}</button>`).join('');
+}
+function answerQuiz(he){if(answered)return;answered=true;let ok=he===current.he;state.answered++;if(ok)state.correct++;if(!state.seen.includes(current.he))state.seen.push(current.he);document.getElementById('quizFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Rätt! כל הכבוד':'Inte riktigt. Rätt svar är '+current.he+' – '+current.tr+' ('+current.sv+').'}</div>`;document.querySelectorAll('#quizChoices button').forEach(b=>b.disabled=true);document.getElementById('nextQuiz').classList.remove('hidden');save()}
+function checkTyping(){let val=document.getElementById('typeInput').value.trim().replace(/\s/g,'');let target=words.find(w=>w.sv==='tack');let ok=val===target.he;document.getElementById('typeFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Helt rätt!':'Försök igen. Svaret är '+target.he+' ('+target.tr+').'}</div>`}
+function renderReview(){let el=document.getElementById('reviewList');if(!state.review.length){el.textContent='Inga ord ännu. Markera ord som svåra under inlärningen.';return}el.innerHTML=state.review.map(he=>{let w=words.find(x=>x.he===he);return w?`<div class="listitem"><div><div class="he">${w.he}</div><div class="sub">${w.tr} · ${w.sv}</div></div><button class="smallbtn" onclick="removeReview('${w.he}')">Kan nu ✓</button></div>`:''}).join('')}
+function removeReview(he){state.review=state.review.filter(x=>x!==he);if(!state.known.includes(he))state.known.push(he);save()}
+renderWord();newQuestion();updateStats();
+</script>
+</body></html>
