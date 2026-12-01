@@ -28,7 +28,7 @@ select{width:100%;border:1px solid #30415b;border-radius:13px;padding:13px;backg
 <header><div><div class="brand">ivrit <span>עברית</span></div><div class="sub">Lite hebreiska, lite varje dag.</div></div><div class="pill">10 MIN / DAG</div></header>
 
 <section id="home" class="view active">
-  <div class="tag">Din resa börjar här</div><h1>Shalom! שלום</h1><p class="lead">Bygg ditt hebreiska ordförråd, ett ord i taget.</p>
+  <div class="tag">Din resa börjar här</div><h1>Shalom! שלום</h1><p class="sub">Ordlista: <strong>250 A1-poster</strong> · modern israelisk hebreiska</p><p class="lead">Bygg ditt hebreiska ordförråd med 250 A1-ord.</p>
   <div class="panel">
     <div class="topline"><strong>Dagens mål</strong><span class="sub" id="dailyCount">0 av 10 minuter</span></div>
     <div class="progress"><div id="dailyBar"></div></div>
@@ -38,7 +38,7 @@ select{width:100%;border:1px solid #30415b;border-radius:13px;padding:13px;backg
     </div>
     <button class="primary" style="margin-top:16px" onclick="startStudy()">Börja dagens pass →</button>
   </div>
-  <div class="panel"><div class="topline"><strong>Fortsätt där du slutade</strong><span class="pill">Nivå A1–A2</span></div><p class="muted" style="margin-bottom:0">Träna både igenkänning och aktivt minne med hebreiska bokstäver. Du får se hebreiska bokstäver och svensk betydelse.</p></div>
+  <div class="panel"><div class="topline"><strong>Fortsätt där du slutade</strong><span class="pill">A1 · 250 ord</span></div><p class="muted" style="margin-bottom:0">Träna både igenkänning och aktivt minne med hebreiska bokstäver. Du får se hebreiska bokstäver och svensk betydelse.</p></div>
   <div class="panel"><div class="tag">Dagens tips</div><strong>Försök säga ordet högt.</strong><p class="muted" style="margin-bottom:0">Att både se och uttala ett nytt ord hjälper dig att minnas det.</p></div>
 </section>
 
@@ -96,41 +96,2026 @@ select{width:100%;border:1px solid #30415b;border-radius:13px;padding:13px;backg
 </nav>
 <script>
 const words = [
-{he:"שלום",tr:"shalom",sv:"hej / fred",cat:"Hälsningar",ex:"שלום, מה שלומך?",exsv:"Hej, hur mår du?"},
-{he:"תודה",tr:"todah",sv:"tack",cat:"Hälsningar",ex:"תודה רבה",exsv:"Tack så mycket"},
-{he:"בבקשה",tr:"bevakasha",sv:"varsågod / snälla",cat:"Hälsningar",ex:"בבקשה, שב",exsv:"Varsågod, sitt"},
-{he:"כן",tr:"ken",sv:"ja",cat:"Vanliga ord",ex:"כן, תודה",exsv:"Ja, tack"},
-{he:"לא",tr:"lo",sv:"nej / inte",cat:"Vanliga ord",ex:"לא, תודה",exsv:"Nej, tack"},
-{he:"סליחה",tr:"slicha",sv:"ursäkta / förlåt",cat:"Hälsningar",ex:"סליחה, איפה השירותים?",exsv:"Ursäkta, var är toaletten?"},
-{he:"מים",tr:"mayim",sv:"vatten",cat:"Mat & dryck",ex:"אני רוצה מים",exsv:"Jag vill ha vatten"},
-{he:"קפה",tr:"kafe",sv:"kaffe",cat:"Mat & dryck",ex:"קפה בבקשה",exsv:"Kaffe, tack"},
-{he:"לחם",tr:"lechem",sv:"bröd",cat:"Mat & dryck",ex:"אני אוהב לחם",exsv:"Jag tycker om bröd"},
-{he:"בית",tr:"bayit",sv:"hus / hem",cat:"Hemmet",ex:"זה הבית שלי",exsv:"Det här är mitt hem"},
-{he:"משפחה",tr:"mishpacha",sv:"familj",cat:"Familj",ex:"המשפחה שלי",exsv:"Min familj"},
-{he:"אמא",tr:"ima",sv:"mamma",cat:"Familj",ex:"אמא בבית",exsv:"Mamma är hemma"},
-{he:"אבא",tr:"aba",sv:"pappa",cat:"Familj",ex:"אבא כאן",exsv:"Pappa är här"},
-{he:"ילד",tr:"yeled",sv:"pojke / barn",cat:"Familj",ex:"הילד קטן",exsv:"Pojken är liten"},
-{he:"ילדה",tr:"yalda",sv:"flicka",cat:"Familj",ex:"הילדה כאן",exsv:"Flickan är här"},
-{he:"חבר",tr:"chaver",sv:"vän (man)",cat:"Relationer",ex:"הוא חבר טוב",exsv:"Han är en bra vän"},
-{he:"חברה",tr:"chavera",sv:"vän (kvinna)",cat:"Relationer",ex:"היא חברה טובה",exsv:"Hon är en bra vän"},
-{he:"יום",tr:"yom",sv:"dag",cat:"Tid",ex:"יום טוב",exsv:"Ha en bra dag"},
-{he:"לילה",tr:"layla",sv:"natt",cat:"Tid",ex:"לילה טוב",exsv:"God natt"},
-{he:"היום",tr:"hayom",sv:"idag",cat:"Tid",ex:"היום יום טוב",exsv:"Idag är en bra dag"},
-{he:"מחר",tr:"machar",sv:"imorgon",cat:"Tid",ex:"נתראה מחר",exsv:"Vi ses imorgon"},
-{he:"טוב",tr:"tov",sv:"bra / god",cat:"Beskrivningar",ex:"הכול טוב",exsv:"Allt är bra"},
-{he:"גדול",tr:"gadol",sv:"stor",cat:"Beskrivningar",ex:"בית גדול",exsv:"Ett stort hus"},
-{he:"קטן",tr:"katan",sv:"liten",cat:"Beskrivningar",ex:"ילד קטן",exsv:"Ett litet barn"},
-{he:"רוצה",tr:"rotze / rotza",sv:"vill (man / kvinna)",cat:"Verb",ex:"אני רוצה קפה",exsv:"Jag vill ha kaffe"},
-{he:"יודע",tr:"yodea",sv:"vet / kan (man)",cat:"Verb",ex:"אני יודע",exsv:"Jag vet"},
-{he:"אוהב",tr:"ohev",sv:"tycker om / älskar (man)",cat:"Verb",ex:"אני אוהב מוזיקה",exsv:"Jag tycker om musik"},
-{he:"הולך",tr:"holech",sv:"går (man)",cat:"Verb",ex:"אני הולך הביתה",exsv:"Jag går hem"},
-{he:"איפה",tr:"eifo",sv:"var?",cat:"Frågeord",ex:"איפה הבית?",exsv:"Var är huset?"},
-{he:"מה",tr:"ma",sv:"vad?",cat:"Frågeord",ex:"מה זה?",exsv:"Vad är det?"}
+{he:"שלום",sv:"hej / fred",cat:"Hälsningar",ex:"שלום, מה שלומך?",exsv:"Hej, hur mår du?"},
+{he:"תודה",sv:"tack",cat:"Hälsningar",ex:"תודה רבה",exsv:"Tack så mycket"},
+{he:"בבקשה",sv:"varsågod / snälla",cat:"Hälsningar",ex:"בבקשה, שב",exsv:"Varsågod, sitt"},
+{he:"כן",sv:"ja",cat:"Vanliga ord",ex:"כן, תודה",exsv:"Ja, tack"},
+{he:"לא",sv:"nej / inte",cat:"Vanliga ord",ex:"לא, תודה",exsv:"Nej, tack"},
+{he:"סליחה",sv:"ursäkta / förlåt",cat:"Hälsningar",ex:"סליחה, איפה השירותים?",exsv:"Ursäkta, var är toaletten?"},
+{he:"מים",sv:"vatten",cat:"Mat & dryck",ex:"אני רוצה מים",exsv:"Jag vill ha vatten"},
+{he:"קפה",sv:"kaffe",cat:"Mat & dryck",ex:"קפה בבקשה",exsv:"Kaffe, tack"},
+{he:"לחם",sv:"bröd",cat:"Mat & dryck",ex:"אני אוהב לחם",exsv:"Jag tycker om bröd"},
+{he:"בית",sv:"hus / hem",cat:"Hemmet",ex:"זה הבית שלי",exsv:"Det här är mitt hem"},
+{he:"משפחה",sv:"familj",cat:"Familj",ex:"המשפחה שלי",exsv:"Min familj"},
+{he:"אמא",sv:"mamma",cat:"Familj",ex:"אמא בבית",exsv:"Mamma är hemma"},
+{he:"אבא",sv:"pappa",cat:"Familj",ex:"אבא כאן",exsv:"Pappa är här"},
+{he:"ילד",sv:"pojke / barn",cat:"Familj",ex:"הילד קטן",exsv:"Pojken är liten"},
+{he:"ילדה",sv:"flicka",cat:"Familj",ex:"הילדה כאן",exsv:"Flickan är här"},
+{he:"חבר",sv:"vän (man)",cat:"Relationer",ex:"הוא חבר טוב",exsv:"Han är en bra vän"},
+{he:"חברה",sv:"vän (kvinna)",cat:"Relationer",ex:"היא חברה טובה",exsv:"Hon är en bra vän"},
+{he:"יום",sv:"dag",cat:"Tid",ex:"יום טוב",exsv:"Ha en bra dag"},
+{he:"לילה",sv:"natt",cat:"Tid",ex:"לילה טוב",exsv:"God natt"},
+{he:"היום",sv:"idag",cat:"Tid",ex:"היום יום טוב",exsv:"Idag är en bra dag"},
+{he:"מחר",sv:"imorgon",cat:"Tid",ex:"נתראה מחר",exsv:"Vi ses imorgon"},
+{he:"טוב",sv:"bra / god",cat:"Beskrivningar",ex:"הכול טוב",exsv:"Allt är bra"},
+{he:"גדול",sv:"stor",cat:"Beskrivningar",ex:"בית גדול",exsv:"Ett stort hus"},
+{he:"קטן",sv:"liten",cat:"Beskrivningar",ex:"ילד קטן",exsv:"Ett litet barn"},
+{he:"רוצה",sv:"vill (man / kvinna)",cat:"Verb",ex:"אני רוצה קפה",exsv:"Jag vill ha kaffe"},
+{he:"יודע",sv:"vet / kan (man)",cat:"Verb",ex:"אני יודע",exsv:"Jag vet"},
+{he:"אוהב",sv:"tycker om / älskar (man)",cat:"Verb",ex:"אני אוהב מוזיקה",exsv:"Jag tycker om musik"},
+{he:"הולך",sv:"går (man)",cat:"Verb",ex:"אני הולך הביתה",exsv:"Jag går hem"},
+{he:"איפה",sv:"var?",cat:"Frågeord",ex:"איפה הבית?",exsv:"Var är huset?"},
+{he:"מה",sv:"vad?",cat:"Frågeord",ex:"מה זה?",exsv:"Vad är det?"}
  ];
+
+// A1: curated additional vocabulary, with Hebrew examples and Swedish translations.
+const a1Extra = [
+  {
+    "he": "אישה",
+    "sv": "kvinna",
+    "theme": "Familj & människor",
+    "ex": "האישה בבית",
+    "exsv": "Kvinnan är hemma",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "גבר",
+    "sv": "man",
+    "theme": "Familj & människor",
+    "ex": "הגבר עובד",
+    "exsv": "Mannen arbetar",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "בן",
+    "sv": "son",
+    "theme": "Familj & människor",
+    "ex": "הבן שלי כאן",
+    "exsv": "Min son är här",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "בת",
+    "sv": "dotter",
+    "theme": "Familj & människor",
+    "ex": "הבת שלי בבית",
+    "exsv": "Min dotter är hemma",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "אח",
+    "sv": "bror",
+    "theme": "Familj & människor",
+    "ex": "יש לי אח",
+    "exsv": "Jag har en bror",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "אחות",
+    "sv": "syster",
+    "theme": "Familj & människor",
+    "ex": "יש לי אחות",
+    "exsv": "Jag har en syster",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "סבא",
+    "sv": "morfar/farfar",
+    "theme": "Familj & människor",
+    "ex": "סבא בא היום",
+    "exsv": "Morfar kommer idag",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "סבתא",
+    "sv": "mormor/farmor",
+    "theme": "Familj & människor",
+    "ex": "סבתא אוהבת תה",
+    "exsv": "Mormor tycker om te",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "הורים",
+    "sv": "föräldrar",
+    "theme": "Familj & människor",
+    "ex": "ההורים שלי בבית",
+    "exsv": "Mina föräldrar är hemma",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "תינוק",
+    "sv": "bebis",
+    "theme": "Familj & människor",
+    "ex": "התינוק ישן",
+    "exsv": "Bebisen sover",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "אנשים",
+    "sv": "människor",
+    "theme": "Familj & människor",
+    "ex": "יש כאן הרבה אנשים",
+    "exsv": "Det finns många människor här",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "אורח",
+    "sv": "gäst",
+    "theme": "Familj & människor",
+    "ex": "האורח מגיע בערב",
+    "exsv": "Gästen kommer på kvällen",
+    "level": "A1",
+    "cat": "Familj & människor"
+  },
+  {
+    "he": "בוקר",
+    "sv": "morgon",
+    "theme": "Vardag & hälsningar",
+    "ex": "בוקר טוב",
+    "exsv": "God morgon",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "ערב",
+    "sv": "kväll",
+    "theme": "Vardag & hälsningar",
+    "ex": "ערב טוב",
+    "exsv": "God kväll",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "שלום לך",
+    "sv": "hej till dig",
+    "theme": "Vardag & hälsningar",
+    "ex": "שלום לך, מה נשמע?",
+    "exsv": "Hej på dig, hur är läget?",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "להתראות",
+    "sv": "hej då",
+    "theme": "Vardag & hälsningar",
+    "ex": "להתראות, נתראה מחר",
+    "exsv": "Hej då, vi ses imorgon",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "מה נשמע",
+    "sv": "hur är läget",
+    "theme": "Vardag & hälsningar",
+    "ex": "היי, מה נשמע?",
+    "exsv": "Hej, hur är läget?",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "בסדר",
+    "sv": "okej / bra",
+    "theme": "Vardag & hälsningar",
+    "ex": "אני בסדר, תודה",
+    "exsv": "Jag mår bra, tack",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "מצוין",
+    "sv": "utmärkt",
+    "theme": "Vardag & hälsningar",
+    "ex": "הכול מצוין",
+    "exsv": "Allt är utmärkt",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "ברוך הבא",
+    "sv": "välkommen (mask.)",
+    "theme": "Vardag & hälsningar",
+    "ex": "ברוך הבא לבית שלנו",
+    "exsv": "Välkommen till vårt hem",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "ברוכה הבאה",
+    "sv": "välkommen (fem.)",
+    "theme": "Vardag & hälsningar",
+    "ex": "ברוכה הבאה לכיתה",
+    "exsv": "Välkommen till klassen",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "בבקשה רבה",
+    "sv": "varsågod så mycket",
+    "theme": "Vardag & hälsningar",
+    "ex": "בבקשה רבה",
+    "exsv": "Varsågod så mycket",
+    "level": "A1",
+    "cat": "Vardag & hälsningar"
+  },
+  {
+    "he": "תה",
+    "sv": "te",
+    "theme": "Mat & restaurang",
+    "ex": "אני שותה תה",
+    "exsv": "Jag dricker te",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "חלב",
+    "sv": "mjölk",
+    "theme": "Mat & restaurang",
+    "ex": "הילד שותה חלב",
+    "exsv": "Barnet dricker mjölk",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "מיץ",
+    "sv": "juice",
+    "theme": "Mat & restaurang",
+    "ex": "אני רוצה מיץ תפוזים",
+    "exsv": "Jag vill ha apelsinjuice",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "תפוח",
+    "sv": "äpple",
+    "theme": "Mat & restaurang",
+    "ex": "אני אוכל תפוח",
+    "exsv": "Jag äter ett äpple",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "תפוז",
+    "sv": "apelsin",
+    "theme": "Mat & restaurang",
+    "ex": "התפוז מתוק",
+    "exsv": "Apelsinen är söt",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "בננה",
+    "sv": "banan",
+    "theme": "Mat & restaurang",
+    "ex": "הבננה צהובה",
+    "exsv": "Bananen är gul",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "עגבנייה",
+    "sv": "tomat",
+    "theme": "Mat & restaurang",
+    "ex": "יש עגבנייה בסלט",
+    "exsv": "Det finns tomat i salladen",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "מלפפון",
+    "sv": "gurka",
+    "theme": "Mat & restaurang",
+    "ex": "אני רוצה מלפפון",
+    "exsv": "Jag vill ha gurka",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "תפוח אדמה",
+    "sv": "potatis",
+    "theme": "Mat & restaurang",
+    "ex": "יש תפוחי אדמה בתנור",
+    "exsv": "Det finns potatis i ugnen",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "אורז",
+    "sv": "ris",
+    "theme": "Mat & restaurang",
+    "ex": "אנחנו אוכלים אורז",
+    "exsv": "Vi äter ris",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "ביצה",
+    "sv": "ägg",
+    "theme": "Mat & restaurang",
+    "ex": "אני אוכל ביצה בבוקר",
+    "exsv": "Jag äter ett ägg på morgonen",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "גבינה",
+    "sv": "ost",
+    "theme": "Mat & restaurang",
+    "ex": "הגבינה טעימה",
+    "exsv": "Osten är god",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "בשר",
+    "sv": "kött",
+    "theme": "Mat & restaurang",
+    "ex": "הוא לא אוכל בשר",
+    "exsv": "Han äter inte kött",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "דג",
+    "sv": "fisk",
+    "theme": "Mat & restaurang",
+    "ex": "אנחנו אוכלים דג",
+    "exsv": "Vi äter fisk",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "עוף",
+    "sv": "kyckling",
+    "theme": "Mat & restaurang",
+    "ex": "העוף חם",
+    "exsv": "Kycklingen är varm",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "סוכר",
+    "sv": "socker",
+    "theme": "Mat & restaurang",
+    "ex": "אני רוצה קפה בלי סוכר",
+    "exsv": "Jag vill ha kaffe utan socker",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "מלח",
+    "sv": "salt",
+    "theme": "Mat & restaurang",
+    "ex": "תוסיף קצת מלח",
+    "exsv": "Lägg till lite salt",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "סלט",
+    "sv": "sallad",
+    "theme": "Mat & restaurang",
+    "ex": "הסלט טרי",
+    "exsv": "Salladen är färsk",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "מרק",
+    "sv": "soppa",
+    "theme": "Mat & restaurang",
+    "ex": "המרק חם",
+    "exsv": "Soppan är varm",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "ארוחת בוקר",
+    "sv": "frukost",
+    "theme": "Mat & restaurang",
+    "ex": "ארוחת הבוקר מוכנה",
+    "exsv": "Frukosten är klar",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "ארוחת צהריים",
+    "sv": "lunch",
+    "theme": "Mat & restaurang",
+    "ex": "ארוחת הצהריים בשתיים",
+    "exsv": "Lunchen är klockan två",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "ארוחת ערב",
+    "sv": "middag",
+    "theme": "Mat & restaurang",
+    "ex": "ארוחת הערב מוכנה",
+    "exsv": "Middagen är klar",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "תפריט",
+    "sv": "meny",
+    "theme": "Mat & restaurang",
+    "ex": "אפשר לקבל תפריט?",
+    "exsv": "Kan jag få en meny?",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "חשבון",
+    "sv": "nota / räkning",
+    "theme": "Mat & restaurang",
+    "ex": "אפשר את החשבון בבקשה?",
+    "exsv": "Kan jag få notan, tack?",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "מסעדה",
+    "sv": "restaurang",
+    "theme": "Mat & restaurang",
+    "ex": "המסעדה פתוחה",
+    "exsv": "Restaurangen är öppen",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "רעב",
+    "sv": "hungrig (mask.)",
+    "theme": "Mat & restaurang",
+    "ex": "אני רעב עכשיו",
+    "exsv": "Jag är hungrig nu",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "רעבה",
+    "sv": "hungrig (fem.)",
+    "theme": "Mat & restaurang",
+    "ex": "אני רעבה עכשיו",
+    "exsv": "Jag är hungrig nu",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "צמא",
+    "sv": "törstig (mask.)",
+    "theme": "Mat & restaurang",
+    "ex": "אני צמא",
+    "exsv": "Jag är törstig",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "צמאה",
+    "sv": "törstig (fem.)",
+    "theme": "Mat & restaurang",
+    "ex": "אני צמאה",
+    "exsv": "Jag är törstig",
+    "level": "A1",
+    "cat": "Mat & restaurang"
+  },
+  {
+    "he": "חדר",
+    "sv": "rum",
+    "theme": "Hem & saker",
+    "ex": "החדר גדול",
+    "exsv": "Rummet är stort",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "מטבח",
+    "sv": "kök",
+    "theme": "Hem & saker",
+    "ex": "אמא במטבח",
+    "exsv": "Mamma är i köket",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "סלון",
+    "sv": "vardagsrum",
+    "theme": "Hem & saker",
+    "ex": "אנחנו בסלון",
+    "exsv": "Vi är i vardagsrummet",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "חדר שינה",
+    "sv": "sovrum",
+    "theme": "Hem & saker",
+    "ex": "חדר השינה קטן",
+    "exsv": "Sovrummet är litet",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "שירותים",
+    "sv": "toalett",
+    "theme": "Hem & saker",
+    "ex": "איפה השירותים?",
+    "exsv": "Var är toaletten?",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "מקלחת",
+    "sv": "dusch",
+    "theme": "Hem & saker",
+    "ex": "המקלחת נקייה",
+    "exsv": "Duschen är ren",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "דלת",
+    "sv": "dörr",
+    "theme": "Hem & saker",
+    "ex": "הדלת פתוחה",
+    "exsv": "Dörren är öppen",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "חלון",
+    "sv": "fönster",
+    "theme": "Hem & saker",
+    "ex": "החלון סגור",
+    "exsv": "Fönstret är stängt",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "שולחן",
+    "sv": "bord",
+    "theme": "Hem & saker",
+    "ex": "הספר על השולחן",
+    "exsv": "Boken ligger på bordet",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "כיסא",
+    "sv": "stol",
+    "theme": "Hem & saker",
+    "ex": "הכיסא ליד השולחן",
+    "exsv": "Stolen står bredvid bordet",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "מיטה",
+    "sv": "säng",
+    "theme": "Hem & saker",
+    "ex": "הילדה במיטה",
+    "exsv": "Flickan är i sängen",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "מפתח",
+    "sv": "nyckel",
+    "theme": "Hem & saker",
+    "ex": "איפה המפתח שלי?",
+    "exsv": "Var är min nyckel?",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "טלפון",
+    "sv": "telefon",
+    "theme": "Hem & saker",
+    "ex": "הטלפון שלי כאן",
+    "exsv": "Min telefon är här",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "מחשב",
+    "sv": "dator",
+    "theme": "Hem & saker",
+    "ex": "המחשב על השולחן",
+    "exsv": "Datorn står på bordet",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "ספר",
+    "sv": "bok",
+    "theme": "Hem & saker",
+    "ex": "אני קורא ספר",
+    "exsv": "Jag läser en bok",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "עט",
+    "sv": "penna",
+    "theme": "Hem & saker",
+    "ex": "יש לי עט כחול",
+    "exsv": "Jag har en blå penna",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "תיק",
+    "sv": "väska",
+    "theme": "Hem & saker",
+    "ex": "התיק ליד הדלת",
+    "exsv": "Väskan står vid dörren",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "מכונית",
+    "sv": "bil",
+    "theme": "Hem & saker",
+    "ex": "המכונית חדשה",
+    "exsv": "Bilen är ny",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "מקרר",
+    "sv": "kylskåp",
+    "theme": "Hem & saker",
+    "ex": "החלב במקרר",
+    "exsv": "Mjölken är i kylskåpet",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "מנורה",
+    "sv": "lampa",
+    "theme": "Hem & saker",
+    "ex": "המנורה דולקת",
+    "exsv": "Lampan är tänd",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "בגדים",
+    "sv": "kläder",
+    "theme": "Hem & saker",
+    "ex": "הבגדים בארון",
+    "exsv": "Kläderna är i garderoben",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "נעליים",
+    "sv": "skor",
+    "theme": "Hem & saker",
+    "ex": "הנעליים ליד הדלת",
+    "exsv": "Skorna står vid dörren",
+    "level": "A1",
+    "cat": "Hem & saker"
+  },
+  {
+    "he": "עיר",
+    "sv": "stad",
+    "theme": "Platser & resor",
+    "ex": "תל אביב היא עיר גדולה",
+    "exsv": "Tel Aviv är en stor stad",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "כפר",
+    "sv": "by",
+    "theme": "Platser & resor",
+    "ex": "הכפר קטן",
+    "exsv": "Byn är liten",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "רחוב",
+    "sv": "gata",
+    "theme": "Platser & resor",
+    "ex": "הרחוב שקט",
+    "exsv": "Gatan är lugn",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "דרך",
+    "sv": "väg",
+    "theme": "Platser & resor",
+    "ex": "הדרך ארוכה",
+    "exsv": "Vägen är lång",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "חנות",
+    "sv": "butik",
+    "theme": "Platser & resor",
+    "ex": "החנות פתוחה",
+    "exsv": "Butiken är öppen",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "סופרמרקט",
+    "sv": "mataffär",
+    "theme": "Platser & resor",
+    "ex": "אני הולך לסופרמרקט",
+    "exsv": "Jag går till mataffären",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "בית ספר",
+    "sv": "skola",
+    "theme": "Platser & resor",
+    "ex": "הילדים בבית הספר",
+    "exsv": "Barnen är i skolan",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "עבודה",
+    "sv": "arbete / jobb",
+    "theme": "Platser & resor",
+    "ex": "אני הולך לעבודה",
+    "exsv": "Jag går till jobbet",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "בית חולים",
+    "sv": "sjukhus",
+    "theme": "Platser & resor",
+    "ex": "הוא בבית החולים",
+    "exsv": "Han är på sjukhuset",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "מלון",
+    "sv": "hotell",
+    "theme": "Platser & resor",
+    "ex": "המלון ליד הים",
+    "exsv": "Hotellet ligger nära havet",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "שדה תעופה",
+    "sv": "flygplats",
+    "theme": "Platser & resor",
+    "ex": "אנחנו בשדה התעופה",
+    "exsv": "Vi är på flygplatsen",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "תחנת רכבת",
+    "sv": "järnvägsstation",
+    "theme": "Platser & resor",
+    "ex": "תחנת הרכבת כאן",
+    "exsv": "Tågstationen är här",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "אוטובוס",
+    "sv": "buss",
+    "theme": "Platser & resor",
+    "ex": "האוטובוס מגיע עכשיו",
+    "exsv": "Bussen kommer nu",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "רכבת",
+    "sv": "tåg",
+    "theme": "Platser & resor",
+    "ex": "הרכבת מהירה",
+    "exsv": "Tåget är snabbt",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "מטוס",
+    "sv": "flygplan",
+    "theme": "Platser & resor",
+    "ex": "המטוס גדול",
+    "exsv": "Flygplanet är stort",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "מונית",
+    "sv": "taxi",
+    "theme": "Platser & resor",
+    "ex": "אני צריך מונית",
+    "exsv": "Jag behöver en taxi",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "ים",
+    "sv": "hav",
+    "theme": "Platser & resor",
+    "ex": "הים כחול",
+    "exsv": "Havet är blått",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "חוף",
+    "sv": "strand",
+    "theme": "Platser & resor",
+    "ex": "הילדים בחוף",
+    "exsv": "Barnen är på stranden",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "פארק",
+    "sv": "park",
+    "theme": "Platser & resor",
+    "ex": "אנחנו בפארק",
+    "exsv": "Vi är i parken",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "שירותים ציבוריים",
+    "sv": "offentlig toalett",
+    "theme": "Platser & resor",
+    "ex": "איפה השירותים הציבוריים?",
+    "exsv": "Var finns den offentliga toaletten?",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "כאן",
+    "sv": "här",
+    "theme": "Platser & resor",
+    "ex": "אני כאן",
+    "exsv": "Jag är här",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "שם",
+    "sv": "där",
+    "theme": "Platser & resor",
+    "ex": "הבית שם",
+    "exsv": "Huset är där",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "ימין",
+    "sv": "höger",
+    "theme": "Platser & resor",
+    "ex": "פנה ימינה",
+    "exsv": "Sväng höger",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "שמאל",
+    "sv": "vänster",
+    "theme": "Platser & resor",
+    "ex": "פנה שמאלה",
+    "exsv": "Sväng vänster",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "קרוב",
+    "sv": "nära",
+    "theme": "Platser & resor",
+    "ex": "המלון קרוב",
+    "exsv": "Hotellet ligger nära",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "רחוק",
+    "sv": "långt bort",
+    "theme": "Platser & resor",
+    "ex": "הים רחוק",
+    "exsv": "Havet ligger långt bort",
+    "level": "A1",
+    "cat": "Platser & resor"
+  },
+  {
+    "he": "שבוע",
+    "sv": "vecka",
+    "theme": "Tid & kalender",
+    "ex": "השבוע אני עובד",
+    "exsv": "Den här veckan arbetar jag",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "חודש",
+    "sv": "månad",
+    "theme": "Tid & kalender",
+    "ex": "החודש קצר",
+    "exsv": "Månaden är kort",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "שנה",
+    "sv": "år",
+    "theme": "Tid & kalender",
+    "ex": "השנה אנחנו בישראל",
+    "exsv": "I år är vi i Israel",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "שעה",
+    "sv": "timme / klockslag",
+    "theme": "Tid & kalender",
+    "ex": "יש לי שעה",
+    "exsv": "Jag har en timme",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "דקה",
+    "sv": "minut",
+    "theme": "Tid & kalender",
+    "ex": "רק דקה אחת",
+    "exsv": "Bara en minut",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "עכשיו",
+    "sv": "nu",
+    "theme": "Tid & kalender",
+    "ex": "אני עסוק עכשיו",
+    "exsv": "Jag är upptagen nu",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "אתמול",
+    "sv": "igår",
+    "theme": "Tid & kalender",
+    "ex": "אתמול הייתי בבית",
+    "exsv": "Igår var jag hemma",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "מחר בבוקר",
+    "sv": "imorgon bitti",
+    "theme": "Tid & kalender",
+    "ex": "ניפגש מחר בבוקר",
+    "exsv": "Vi ses imorgon bitti",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "מוקדם",
+    "sv": "tidigt",
+    "theme": "Tid & kalender",
+    "ex": "אני קם מוקדם",
+    "exsv": "Jag går upp tidigt",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "מאוחר",
+    "sv": "sent",
+    "theme": "Tid & kalender",
+    "ex": "עכשיו מאוחר",
+    "exsv": "Nu är det sent",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "יום ראשון",
+    "sv": "söndag",
+    "theme": "Tid & kalender",
+    "ex": "ביום ראשון אני בבית",
+    "exsv": "På söndag är jag hemma",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "יום שני",
+    "sv": "måndag",
+    "theme": "Tid & kalender",
+    "ex": "ביום שני יש עבודה",
+    "exsv": "På måndag är det arbete",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "יום שלישי",
+    "sv": "tisdag",
+    "theme": "Tid & kalender",
+    "ex": "ביום שלישי אני לומד",
+    "exsv": "På tisdag studerar jag",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "יום רביעי",
+    "sv": "onsdag",
+    "theme": "Tid & kalender",
+    "ex": "ביום רביעי אנחנו נפגשים",
+    "exsv": "På onsdag träffas vi",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "יום חמישי",
+    "sv": "torsdag",
+    "theme": "Tid & kalender",
+    "ex": "ביום חמישי אני עובד",
+    "exsv": "På torsdag arbetar jag",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "יום שישי",
+    "sv": "fredag",
+    "theme": "Tid & kalender",
+    "ex": "ביום שישי אנחנו בבית",
+    "exsv": "På fredag är vi hemma",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "שבת",
+    "sv": "lördag / sabbat",
+    "theme": "Tid & kalender",
+    "ex": "בשבת אני נח",
+    "exsv": "På lördag vilar jag",
+    "level": "A1",
+    "cat": "Tid & kalender"
+  },
+  {
+    "he": "אחד",
+    "sv": "ett (mask.)",
+    "theme": "Tal & mängd",
+    "ex": "יש לי ילד אחד",
+    "exsv": "Jag har ett barn",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "אחת",
+    "sv": "ett (fem.)",
+    "theme": "Tal & mängd",
+    "ex": "יש לי ילדה אחת",
+    "exsv": "Jag har en flicka",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "שניים",
+    "sv": "två (mask.)",
+    "theme": "Tal & mängd",
+    "ex": "יש לי שני ספרים",
+    "exsv": "Jag har två böcker",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "שתיים",
+    "sv": "två (fem.)",
+    "theme": "Tal & mängd",
+    "ex": "יש לי שתי אחיות",
+    "exsv": "Jag har två systrar",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "שלוש",
+    "sv": "tre (fem.)",
+    "theme": "Tal & mängd",
+    "ex": "שלוש כוסות מים",
+    "exsv": "Tre glas vatten",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "ארבע",
+    "sv": "fyra (fem.)",
+    "theme": "Tal & mängd",
+    "ex": "ארבעה ילדים",
+    "exsv": "Fyra barn",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "חמש",
+    "sv": "fem (fem.)",
+    "theme": "Tal & mängd",
+    "ex": "חמש דקות",
+    "exsv": "Fem minuter",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "שש",
+    "sv": "sex",
+    "theme": "Tal & mängd",
+    "ex": "השעה שש",
+    "exsv": "Klockan är sex",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "שבע",
+    "sv": "sju",
+    "theme": "Tal & mängd",
+    "ex": "שבעה ימים",
+    "exsv": "Sju dagar",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "שמונה",
+    "sv": "åtta",
+    "theme": "Tal & mängd",
+    "ex": "שמונה אנשים",
+    "exsv": "Åtta personer",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "תשע",
+    "sv": "nio",
+    "theme": "Tal & mängd",
+    "ex": "תשע בבוקר",
+    "exsv": "Klockan nio på morgonen",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "עשר",
+    "sv": "tio",
+    "theme": "Tal & mängd",
+    "ex": "עשר דקות",
+    "exsv": "Tio minuter",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "הרבה",
+    "sv": "mycket / många",
+    "theme": "Tal & mängd",
+    "ex": "יש הרבה אנשים",
+    "exsv": "Det finns många människor",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "מעט",
+    "sv": "lite / få",
+    "theme": "Tal & mängd",
+    "ex": "יש לי מעט זמן",
+    "exsv": "Jag har lite tid",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "קצת",
+    "sv": "lite / en smula",
+    "theme": "Tal & mängd",
+    "ex": "אני רוצה קצת מים",
+    "exsv": "Jag vill ha lite vatten",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "עוד",
+    "sv": "mer / ytterligare",
+    "theme": "Tal & mängd",
+    "ex": "אפשר עוד קפה?",
+    "exsv": "Kan jag få mer kaffe?",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "כל",
+    "sv": "varje / all",
+    "theme": "Tal & mängd",
+    "ex": "כל יום אני לומד",
+    "exsv": "Varje dag studerar jag",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "כמה",
+    "sv": "hur många / hur mycket",
+    "theme": "Tal & mängd",
+    "ex": "כמה זה עולה?",
+    "exsv": "Hur mycket kostar det?",
+    "level": "A1",
+    "cat": "Tal & mängd"
+  },
+  {
+    "he": "לאכול",
+    "sv": "äta",
+    "theme": "Vanliga verb",
+    "ex": "אני רוצה לאכול",
+    "exsv": "Jag vill äta",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לשתות",
+    "sv": "dricka",
+    "theme": "Vanliga verb",
+    "ex": "אני רוצה לשתות מים",
+    "exsv": "Jag vill dricka vatten",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "ללכת",
+    "sv": "gå",
+    "theme": "Vanliga verb",
+    "ex": "אנחנו הולכים הביתה",
+    "exsv": "Vi går hem",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לבוא",
+    "sv": "komma",
+    "theme": "Vanliga verb",
+    "ex": "אתה יכול לבוא?",
+    "exsv": "Kan du komma?",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לראות",
+    "sv": "se",
+    "theme": "Vanliga verb",
+    "ex": "אני רוצה לראות",
+    "exsv": "Jag vill se",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לשמוע",
+    "sv": "höra",
+    "theme": "Vanliga verb",
+    "ex": "אני שומע מוזיקה",
+    "exsv": "Jag hör musik",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לדבר",
+    "sv": "prata",
+    "theme": "Vanliga verb",
+    "ex": "אני מדבר עברית",
+    "exsv": "Jag pratar hebreiska",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לקרוא",
+    "sv": "läsa",
+    "theme": "Vanliga verb",
+    "ex": "אני קורא עיתון",
+    "exsv": "Jag läser en tidning",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לכתוב",
+    "sv": "skriva",
+    "theme": "Vanliga verb",
+    "ex": "אני כותב הודעה",
+    "exsv": "Jag skriver ett meddelande",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "ללמוד",
+    "sv": "studera / lära sig",
+    "theme": "Vanliga verb",
+    "ex": "אני לומד עברית",
+    "exsv": "Jag studerar hebreiska",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לעבוד",
+    "sv": "arbeta",
+    "theme": "Vanliga verb",
+    "ex": "היא עובדת היום",
+    "exsv": "Hon arbetar idag",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לגור",
+    "sv": "bo",
+    "theme": "Vanliga verb",
+    "ex": "אני גר בישראל",
+    "exsv": "Jag bor i Israel",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לישון",
+    "sv": "sova",
+    "theme": "Vanliga verb",
+    "ex": "הילד רוצה לישון",
+    "exsv": "Barnet vill sova",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לקום",
+    "sv": "gå upp / resa sig",
+    "theme": "Vanliga verb",
+    "ex": "אני קם בשבע",
+    "exsv": "Jag går upp klockan sju",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לשבת",
+    "sv": "sitta",
+    "theme": "Vanliga verb",
+    "ex": "בוא לשבת כאן",
+    "exsv": "Kom och sitt här",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לעמוד",
+    "sv": "stå",
+    "theme": "Vanliga verb",
+    "ex": "הוא עומד ליד הדלת",
+    "exsv": "Han står vid dörren",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לקנות",
+    "sv": "köpa",
+    "theme": "Vanliga verb",
+    "ex": "אני רוצה לקנות לחם",
+    "exsv": "Jag vill köpa bröd",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לשלם",
+    "sv": "betala",
+    "theme": "Vanliga verb",
+    "ex": "איפה אפשר לשלם?",
+    "exsv": "Var kan man betala?",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לפתוח",
+    "sv": "öppna",
+    "theme": "Vanliga verb",
+    "ex": "אפשר לפתוח את החלון?",
+    "exsv": "Kan man öppna fönstret?",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לסגור",
+    "sv": "stänga",
+    "theme": "Vanliga verb",
+    "ex": "תסגור את הדלת בבקשה",
+    "exsv": "Stäng dörren, tack",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לאהוב",
+    "sv": "älska / tycka om",
+    "theme": "Vanliga verb",
+    "ex": "אני אוהב את המשפחה שלי",
+    "exsv": "Jag älskar min familj",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לרצות",
+    "sv": "vilja",
+    "theme": "Vanliga verb",
+    "ex": "אני רוצה תה",
+    "exsv": "Jag vill ha te",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לדעת",
+    "sv": "veta / kunna",
+    "theme": "Vanliga verb",
+    "ex": "אני רוצה לדעת",
+    "exsv": "Jag vill veta",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "להבין",
+    "sv": "förstå",
+    "theme": "Vanliga verb",
+    "ex": "אני מבין אותך",
+    "exsv": "Jag förstår dig",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לעזור",
+    "sv": "hjälpa",
+    "theme": "Vanliga verb",
+    "ex": "אתה יכול לעזור לי?",
+    "exsv": "Kan du hjälpa mig?",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לחכות",
+    "sv": "vänta",
+    "theme": "Vanliga verb",
+    "ex": "אני מחכה לאוטובוס",
+    "exsv": "Jag väntar på bussen",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "למצוא",
+    "sv": "hitta",
+    "theme": "Vanliga verb",
+    "ex": "אני לא מוצא את המפתח",
+    "exsv": "Jag hittar inte nyckeln",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לתת",
+    "sv": "ge",
+    "theme": "Vanliga verb",
+    "ex": "תן לי מים בבקשה",
+    "exsv": "Ge mig vatten, tack",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לקחת",
+    "sv": "ta",
+    "theme": "Vanliga verb",
+    "ex": "אני לוקח את התיק",
+    "exsv": "Jag tar väskan",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לשחק",
+    "sv": "leka / spela",
+    "theme": "Vanliga verb",
+    "ex": "הילדים משחקים בפארק",
+    "exsv": "Barnen leker i parken",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לנסוע",
+    "sv": "åka / resa",
+    "theme": "Vanliga verb",
+    "ex": "אנחנו נוסעים לתל אביב",
+    "exsv": "Vi åker till Tel Aviv",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לרוץ",
+    "sv": "springa",
+    "theme": "Vanliga verb",
+    "ex": "אני אוהב לרוץ",
+    "exsv": "Jag tycker om att springa",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לשחות",
+    "sv": "simma",
+    "theme": "Vanliga verb",
+    "ex": "הילדים שוחים בים",
+    "exsv": "Barnen simmar i havet",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לבשל",
+    "sv": "laga mat",
+    "theme": "Vanliga verb",
+    "ex": "אבא מבשל ארוחת ערב",
+    "exsv": "Pappa lagar middag",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "לנקות",
+    "sv": "städa / rengöra",
+    "theme": "Vanliga verb",
+    "ex": "אני מנקה את הבית",
+    "exsv": "Jag städar huset",
+    "level": "A1",
+    "cat": "Vanliga verb"
+  },
+  {
+    "he": "יפה",
+    "sv": "vacker / fin",
+    "theme": "Beskrivningar",
+    "ex": "העיר יפה",
+    "exsv": "Staden är vacker",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "מכוער",
+    "sv": "ful (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "הבניין מכוער",
+    "exsv": "Byggnaden är ful",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "חדש",
+    "sv": "ny (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "יש לי טלפון חדש",
+    "exsv": "Jag har en ny telefon",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "חדשה",
+    "sv": "ny (fem.)",
+    "theme": "Beskrivningar",
+    "ex": "המכונית חדשה",
+    "exsv": "Bilen är ny",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "ישן",
+    "sv": "gammal (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "הספר ישן",
+    "exsv": "Boken är gammal",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "ישנה",
+    "sv": "gammal (fem.)",
+    "theme": "Beskrivningar",
+    "ex": "העיר ישנה",
+    "exsv": "Staden är gammal",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "צעיר",
+    "sv": "ung (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "הגבר צעיר",
+    "exsv": "Mannen är ung",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "צעירה",
+    "sv": "ung (fem.)",
+    "theme": "Beskrivningar",
+    "ex": "האישה צעירה",
+    "exsv": "Kvinnan är ung",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "חם",
+    "sv": "varm / het (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "הקפה חם",
+    "exsv": "Kaffet är varmt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "קרה",
+    "sv": "kall (fem.)",
+    "theme": "Beskrivningar",
+    "ex": "המים קרים",
+    "exsv": "Vattnet är kallt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "קר",
+    "sv": "kall (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "היום קר",
+    "exsv": "Det är kallt idag",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "חם מאוד",
+    "sv": "mycket varmt",
+    "theme": "Beskrivningar",
+    "ex": "בקיץ חם מאוד",
+    "exsv": "På sommaren är det mycket varmt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "קל",
+    "sv": "lätt",
+    "theme": "Beskrivningar",
+    "ex": "זה קל",
+    "exsv": "Det här är lätt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "קשה",
+    "sv": "svår / hård",
+    "theme": "Beskrivningar",
+    "ex": "העברית קשה",
+    "exsv": "Hebreiska är svårt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "מהיר",
+    "sv": "snabb (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "האוטובוס מהיר",
+    "exsv": "Bussen är snabb",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "איטי",
+    "sv": "långsam (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "המחשב איטי",
+    "exsv": "Datorn är långsam",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "נקי",
+    "sv": "ren (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "החדר נקי",
+    "exsv": "Rummet är rent",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "מלוכלך",
+    "sv": "smutsig (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "הנעליים מלוכלכות",
+    "exsv": "Skorna är smutsiga",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "קל מאוד",
+    "sv": "mycket lätt",
+    "theme": "Beskrivningar",
+    "ex": "התרגיל קל מאוד",
+    "exsv": "Övningen är mycket lätt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "חשוב",
+    "sv": "viktig",
+    "theme": "Beskrivningar",
+    "ex": "זה חשוב",
+    "exsv": "Det är viktigt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "מעניין",
+    "sv": "intressant",
+    "theme": "Beskrivningar",
+    "ex": "הספר מעניין",
+    "exsv": "Boken är intressant",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "עייף",
+    "sv": "trött (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "אני עייף היום",
+    "exsv": "Jag är trött idag",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "עייפה",
+    "sv": "trött (fem.)",
+    "theme": "Beskrivningar",
+    "ex": "אני עייפה היום",
+    "exsv": "Jag är trött idag",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "שמח",
+    "sv": "glad (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "הוא שמח",
+    "exsv": "Han är glad",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "שמחה",
+    "sv": "glad (fem.)",
+    "theme": "Beskrivningar",
+    "ex": "היא שמחה",
+    "exsv": "Hon är glad",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "עצוב",
+    "sv": "ledsen (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "הילד עצוב",
+    "exsv": "Pojken är ledsen",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "עצובה",
+    "sv": "ledsen (fem.)",
+    "theme": "Beskrivningar",
+    "ex": "הילדה עצובה",
+    "exsv": "Flickan är ledsen",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "יקר",
+    "sv": "dyr (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "המלון יקר",
+    "exsv": "Hotellet är dyrt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "זול",
+    "sv": "billig (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "הקפה זול",
+    "exsv": "Kaffet är billigt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "פתוח",
+    "sv": "öppen (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "הסופר פתוח",
+    "exsv": "Mataffären är öppen",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "סגור",
+    "sv": "stängd (mask.)",
+    "theme": "Beskrivningar",
+    "ex": "החלון סגור",
+    "exsv": "Fönstret är stängt",
+    "level": "A1",
+    "cat": "Beskrivningar"
+  },
+  {
+    "he": "מי",
+    "sv": "vem",
+    "theme": "Frågor & småord",
+    "ex": "מי זה?",
+    "exsv": "Vem är det?",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "מתי",
+    "sv": "när",
+    "theme": "Frågor & småord",
+    "ex": "מתי אתה בא?",
+    "exsv": "När kommer du?",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "למה",
+    "sv": "varför",
+    "theme": "Frågor & småord",
+    "ex": "למה אתה כאן?",
+    "exsv": "Varför är du här?",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "איך",
+    "sv": "hur",
+    "theme": "Frågor & småord",
+    "ex": "איך קוראים לך?",
+    "exsv": "Vad heter du?",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "איזה",
+    "sv": "vilken (mask.)",
+    "theme": "Frågor & småord",
+    "ex": "איזה ספר אתה רוצה?",
+    "exsv": "Vilken bok vill du ha?",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "איזו",
+    "sv": "vilken (fem.)",
+    "theme": "Frågor & småord",
+    "ex": "איזו שעה עכשיו?",
+    "exsv": "Vad är klockan nu?",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "עם",
+    "sv": "med",
+    "theme": "Frågor & småord",
+    "ex": "אני עם המשפחה",
+    "exsv": "Jag är med familjen",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "בלי",
+    "sv": "utan",
+    "theme": "Frågor & småord",
+    "ex": "קפה בלי חלב",
+    "exsv": "Kaffe utan mjölk",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "של",
+    "sv": "av / tillhör",
+    "theme": "Frågor & småord",
+    "ex": "זה הספר של אמא",
+    "exsv": "Det här är mammas bok",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "על",
+    "sv": "på / om",
+    "theme": "Frågor & småord",
+    "ex": "הספר על השולחן",
+    "exsv": "Boken ligger på bordet",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "מתחת",
+    "sv": "under",
+    "theme": "Frågor & småord",
+    "ex": "החתול מתחת לשולחן",
+    "exsv": "Katten är under bordet",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "ליד",
+    "sv": "bredvid",
+    "theme": "Frågor & småord",
+    "ex": "אני ליד הבית",
+    "exsv": "Jag är bredvid huset",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "בתוך",
+    "sv": "inne i",
+    "theme": "Frågor & småord",
+    "ex": "המפתח בתוך התיק",
+    "exsv": "Nyckeln är i väskan",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "לפני",
+    "sv": "före / framför",
+    "theme": "Frågor & småord",
+    "ex": "אני כאן לפני שמונה",
+    "exsv": "Jag är här före åtta",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "אחרי",
+    "sv": "efter",
+    "theme": "Frågor & småord",
+    "ex": "אחרי העבודה אני בבית",
+    "exsv": "Efter jobbet är jag hemma",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "אבל",
+    "sv": "men",
+    "theme": "Frågor & småord",
+    "ex": "אני עייף אבל שמח",
+    "exsv": "Jag är trött men glad",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "כי",
+    "sv": "för att / eftersom",
+    "theme": "Frågor & småord",
+    "ex": "אני לומד כי זה חשוב",
+    "exsv": "Jag studerar eftersom det är viktigt",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "גם",
+    "sv": "också",
+    "theme": "Frågor & småord",
+    "ex": "אני גם רוצה קפה",
+    "exsv": "Jag vill också ha kaffe",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "או",
+    "sv": "eller",
+    "theme": "Frågor & småord",
+    "ex": "תה או קפה?",
+    "exsv": "Te eller kaffe?",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  },
+  {
+    "he": "אם",
+    "sv": "om",
+    "theme": "Frågor & småord",
+    "ex": "אם יש זמן, אני בא",
+    "exsv": "Om det finns tid kommer jag",
+    "level": "A1",
+    "cat": "Frågor & småord"
+  }
+];
+words.push(...a1Extra);
 // Tematiska nivåer för den kvalitetssäkrade startordlistan.
 const themeAliases={ 'Hälsningar':'Vardag & hälsningar','Vanliga ord':'Vardag & hälsningar','Mat & dryck':'Mat & restaurang','Hemmet':'Hem & familj','Familj':'Hem & familj','Relationer':'Vänner & relationer','Tid':'Tid & planering','Beskrivningar':'Beskrivningar','Verb':'Vanliga verb','Frågeord':'Samtal & frågor' };
-const levelFor=w => ['Hälsningar','Vanliga ord','Mat & dryck','Familj','Tid','Frågeord'].includes(w.cat)?'A1':(['Hemmet','Relationer','Beskrivningar'].includes(w.cat)?'A2':'B1');
-words.forEach(w=>{w.theme=themeAliases[w.cat]||w.cat;w.level=levelFor(w)});
+const levelFor=w => w.level || 'A1';
+words.forEach(w=>{w.theme=w.theme||themeAliases[w.cat]||w.cat;w.level=levelFor(w)});
 const themes=[...new Set(words.map(w=>w.theme))].sort((a,b)=>a.localeCompare(b,'sv'));
 let studyDeck=[], studyPos=0;
 let state=JSON.parse(localStorage.getItem('ivrit-v1')||'null')||{known:[],review:[],seen:[],sessions:0,correct:0,answered:0,day:'',minutes:0};
