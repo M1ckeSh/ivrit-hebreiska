@@ -19,7 +19,7 @@ h1{font-size:27px;line-height:1.15;letter-spacing:-.8px;margin:8px 0;color:var(-
 .view{display:none}.view.active{display:block}.hebrew{font-size:50px;line-height:1.4;direction:rtl;text-align:center;font-weight:700;margin:18px 0;color:#fff}.audio-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 12px;padding:10px 15px;border:1px solid #34445c;border-radius:12px;background:#17243a;color:#fff;font-weight:650}.audio-btn:active{transform:scale(.98)}.audio-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.audio-note{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin:-4px 0 8px}.meaning{text-align:center;font-size:22px;font-weight:750;margin:12px 0;color:#fff}
 .example{background:#0a1321;border:1px solid #22314a;border-radius:14px;padding:12px;margin:16px 0;text-align:center}.example .he{font-size:25px;direction:rtl;color:#fff}.example small{color:var(--muted)}
 .row{display:flex;gap:8px}.row>*{flex:1}.tag{font-size:11px;color:#c5d0df;font-weight:800;text-transform:uppercase;letter-spacing:.7px}.feedback{padding:12px;border-radius:12px;margin:10px 0;font-weight:650}.good{background:var(--goodbg);color:var(--good)}.bad{background:var(--badbg);color:var(--bad)}
-input{width:100%;border:1px solid #30415b;border-radius:13px;padding:14px;background:#0a1321;margin:8px 0;color:#fff}input::placeholder{color:#7f8da2}.listitem{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:10px}.listitem:last-child{border:0}.listitem .he{font-size:25px;direction:rtl;color:#fff}.smallbtn{border:1px solid #34445c;background:#18253a;color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700}.muted{color:var(--muted)}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center}
+select{width:100%;border:1px solid #30415b;border-radius:13px;padding:13px;background:#0a1321;margin:8px 0 14px;color:#fff}label{display:block;margin-top:8px;color:#f5f7fb}input{width:100%;border:1px solid #30415b;border-radius:13px;padding:14px;background:#0a1321;margin:8px 0;color:#fff}input::placeholder{color:#7f8da2}.listitem{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:10px}.listitem:last-child{border:0}.listitem .he{font-size:25px;direction:rtl;color:#fff}.smallbtn{border:1px solid #34445c;background:#18253a;color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700}.muted{color:var(--muted)}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center}
 @media(min-width:600px){body{padding:20px 0}.app{min-height:calc(100vh - 40px);border-radius:24px;background:var(--bg)}}
 </style>
 </head>
@@ -43,7 +43,16 @@ input{width:100%;border:1px solid #30415b;border-radius:13px;padding:14px;backgr
 </section>
 
 <section id="learn" class="view">
-  <div class="tag">Lär dig nya ord</div><h1>Ord för vardagen</h1><p class="lead">Vänd kortet och testa vad du minns.</p>
+  <div class="tag">Lär dig nya ord</div><h1>Välj din lektion</h1><p class="lead">Välj nivå och situation. Varje pass blandas automatiskt.</p>
+  <div class="panel">
+    <label for="levelSelect"><strong>Språknivå</strong></label>
+    <select id="levelSelect" onchange="applyStudyFilters()"><option value="all">Alla nivåer</option><option value="A1">A1 · Nybörjare</option><option value="A2">A2 · Grundläggande</option><option value="B1">B1 · Medel</option><option value="B2">B2 · Avancerad</option></select>
+    <label for="themeSelect"><strong>Tema / situation</strong></label>
+    <select id="themeSelect" onchange="applyStudyFilters()"><option value="all">Alla teman</option></select>
+    <button class="primary" style="margin-top:8px" onclick="startNewRandomSession()">Slumpa nytt träningspass ↻</button>
+    <div class="sub" id="deckInfo" style="margin-top:9px">Ord i urvalet: 0</div>
+  </div>
+  <p class="lead">Vänd kortet och testa vad du minns.</p>
   <div class="panel" id="flashPanel">
     <div class="topline"><span class="tag" id="wordCategory">HÄLSNINGAR</span><span class="sub" id="wordIndex">1 / 20</span></div>
     <div class="hebrew" id="wordHebrew">שלום</div><button class="audio-btn" onclick="speakCurrentWord()" aria-label="Lyssna på hebreiskt uttal"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Lyssna</button><div class="audio-note" id="wordAudioNote" aria-live="polite"></div>
@@ -117,7 +126,13 @@ const words = [
 {he:"הולך",tr:"holech",sv:"går (man)",cat:"Verb",ex:"אני הולך הביתה",exsv:"Jag går hem"},
 {he:"איפה",tr:"eifo",sv:"var?",cat:"Frågeord",ex:"איפה הבית?",exsv:"Var är huset?"},
 {he:"מה",tr:"ma",sv:"vad?",cat:"Frågeord",ex:"מה זה?",exsv:"Vad är det?"}
-];
+ ];
+// Tematiska nivåer för den kvalitetssäkrade startordlistan.
+const themeAliases={ 'Hälsningar':'Vardag & hälsningar','Vanliga ord':'Vardag & hälsningar','Mat & dryck':'Mat & restaurang','Hemmet':'Hem & familj','Familj':'Hem & familj','Relationer':'Vänner & relationer','Tid':'Tid & planering','Beskrivningar':'Beskrivningar','Verb':'Vanliga verb','Frågeord':'Samtal & frågor' };
+const levelFor=w => ['Hälsningar','Vanliga ord','Mat & dryck','Familj','Tid','Frågeord'].includes(w.cat)?'A1':(['Hemmet','Relationer','Beskrivningar'].includes(w.cat)?'A2':'B1');
+words.forEach(w=>{w.theme=themeAliases[w.cat]||w.cat;w.level=levelFor(w)});
+const themes=[...new Set(words.map(w=>w.theme))].sort((a,b)=>a.localeCompare(b,'sv'));
+let studyDeck=[], studyPos=0;
 let state=JSON.parse(localStorage.getItem('ivrit-v1')||'null')||{known:[],review:[],seen:[],sessions:0,correct:0,answered:0,day:'',minutes:0};
 function save(){localStorage.setItem('ivrit-v1',JSON.stringify(state));updateStats()}
 function today(){return new Date().toISOString().slice(0,10)}
@@ -135,45 +150,28 @@ function updateStats(){
 }
 function showView(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));(btn||document.querySelector('[data-view="'+id+'"]')).classList.add('active')}
 let wi=0,revealed=false;
-function renderWord(){let w=words[wi];document.getElementById('wordCategory').textContent=w.cat;document.getElementById('wordIndex').textContent=(wi+1)+' / '+words.length;document.getElementById('wordHebrew').textContent=w.he;document.getElementById('wordAudioNote').textContent="";document.getElementById('wordMeaning').textContent=w.sv;document.getElementById('wordExampleHe').textContent=w.ex;document.getElementById('wordExampleSv').textContent=w.exsv;document.getElementById('wordAnswer').classList.add('hidden');document.getElementById('rateBtns').classList.add('hidden');document.getElementById('revealBtn').classList.remove('hidden');revealed=false}
-function speakHebrew(text, noteId){
- const note=document.getElementById(noteId);
- if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
-   if(note) note.textContent='Ljuduppspelning stöds inte i den här webbläsaren.';
-   return;
- }
- window.speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang='he-IL';
- utterance.rate=0.82;
- utterance.pitch=1;
- utterance.onstart=()=>{if(note)note.textContent='';};
- utterance.onerror=()=>{if(note)note.textContent='Kunde inte spela upp ljudet. Kontrollera att hebreiska röster finns i iPhone.';};
- window.speechSynthesis.speak(utterance);
-}
-function speakCurrentWord(){speakHebrew(words[wi].he,'wordAudioNote');}
-function speakExample(){speakHebrew(words[wi].ex,'wordAudioNote');}
-function speakQuizPrompt(){if(mode==='he-sv' && current)speakHebrew(current.he,'quizAudioNote');}
-function revealWord(){document.getElementById('wordAnswer').classList.remove('hidden');document.getElementById('rateBtns').classList.remove('hidden');document.getElementById('revealBtn').classList.add('hidden');revealed=true}
-function rateWord(known){let w=words[wi];if(!state.seen.includes(w.he))state.seen.push(w.he);state.review=state.review.filter(x=>x!==w.he);state.known=state.known.filter(x=>x!==w.he);if(known)state.known.push(w.he);else state.review.push(w.he);if(state.day!==today()){state.day=today();state.minutes=0}state.minutes=Math.min(10,state.minutes+1);save();nextWord()}
-function nextWord(){wi=(wi+1)%words.length;renderWord()}function prevWord(){wi=(wi-1+words.length)%words.length;renderWord()}
-function startStudy(){showView('learn');state.sessions++;save();renderWord()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function initThemeOptions(){const sel=document.getElementById('themeSelect');themes.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o)});applyStudyFilters()}
+function filteredWords(){const l=document.getElementById('levelSelect')?.value||'all',t=document.getElementById('themeSelect')?.value||'all';return words.filter(w=>(l==='all'||w.level===l)&&(t==='all'||w.theme===t))}
+function applyStudyFilters(){studyDeck=shuffle(filteredWords().slice());studyPos=0;document.getElementById('deckInfo').textContent='Ord i urvalet: '+studyDeck.length;renderWord()}
+function startNewRandomSession(){applyStudyFilters();if(!studyDeck.length){alert('Inga ord finns i den kombinationen ännu. Välj ett annat tema eller en annan nivå.');return}showView('learn');state.sessions++;save()}
+function renderWord(){if(!studyDeck.length)studyDeck=shuffle(filteredWords().slice());if(!studyDeck.length)return;wi=studyDeck[studyPos]??0;let w=studyDeck[studyPos];document.getElementById('wordCategory').textContent=w.theme+' · '+w.level;document.getElementById('wordIndex').textContent=(studyPos+1)+' / '+studyDeck.length;document.getElementById('wordHebrew').textContent=w.he;document.getElementById('wordAudioNote').textContent='';document.getElementById('wordMeaning').textContent=w.sv;document.getElementById('wordExampleHe').textContent=w.ex;document.getElementById('wordExampleSv').textContent=w.exsv;document.getElementById('wordAnswer').classList.add('hidden');document.getElementById('rateBtns').classList.add('hidden');document.getElementById('revealBtn').classList.remove('hidden');revealed=false}
 let mode='he-sv',current=null,answered=false;
 function setQuizMode(m){mode=m;newQuestion()}
 function newQuestion(){
  answered=false;document.getElementById('quizFeedback').innerHTML='';document.getElementById('nextQuiz').classList.add('hidden');
- current=words[Math.floor(Math.random()*words.length)];
+ const pool=filteredWords();if(!pool.length)return;current=pool[Math.floor(Math.random()*pool.length)];
  document.getElementById('quizMode').textContent=mode==='he-sv'?'HEBREISKA → SVENSKA':'SVENSKA → HEBREISKA';
  document.getElementById('quizProgress').textContent='Blanda och repetera';
  document.getElementById('quizPrompt').textContent=mode==='he-sv'?current.he:current.sv;
  document.getElementById('quizPrompt').style.direction=mode==='he-sv'?'rtl':'ltr';document.getElementById('quizAudioBtn').classList.toggle('hidden',mode!=='he-sv');document.getElementById('quizAudioNote').textContent='';
- let opts=[current];while(opts.length<4){let x=words[Math.floor(Math.random()*words.length)];if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);
+ let opts=[current];while(opts.length<Math.min(4,pool.length)){let x=pool[Math.floor(Math.random()*pool.length)];if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);
  document.getElementById('quizChoices').innerHTML=opts.map(w=>`<button class="choice" onclick="answerQuiz('${w.he}')">${mode==='he-sv'?w.sv:w.he}</button>`).join('');
 }
 function answerQuiz(he){if(answered)return;answered=true;let ok=he===current.he;state.answered++;if(ok)state.correct++;if(!state.seen.includes(current.he))state.seen.push(current.he);document.getElementById('quizFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Rätt! כל הכבוד':'Inte riktigt. Rätt svar är '+current.he+' ('+current.sv+').'}</div>`;document.querySelectorAll('#quizChoices button').forEach(b=>b.disabled=true);document.getElementById('nextQuiz').classList.remove('hidden');save()}
 function checkTyping(){let val=document.getElementById('typeInput').value.trim().replace(/\s/g,'');let target=words.find(w=>w.sv==='tack');let ok=val===target.he;document.getElementById('typeFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Helt rätt!':'Försök igen. Svaret är '+target.he+'.'}</div>`}
 function renderReview(){let el=document.getElementById('reviewList');if(!state.review.length){el.textContent='Inga ord ännu. Markera ord som svåra under inlärningen.';return}el.innerHTML=state.review.map(he=>{let w=words.find(x=>x.he===he);return w?`<div class="listitem"><div><div class="he">${w.he}</div><div class="sub">${w.sv}</div></div><button class="smallbtn" onclick="removeReview('${w.he}')">Kan nu ✓</button></div>`:''}).join('')}
 function removeReview(he){state.review=state.review.filter(x=>x!==he);if(!state.known.includes(he))state.known.push(he);save()}
-renderWord();newQuestion();updateStats();
+initThemeOptions();newQuestion();updateStats();
 </script>
 </body></html>
