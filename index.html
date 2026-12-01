@@ -26,6 +26,14 @@ select{width:100%;border:1px solid #30415b;border-radius:13px;padding:13px;backg
 <body>
 <div class="app">
 <header><div><div class="brand">ivrit <span>עברית</span></div><div class="sub">Lite hebreiska, lite varje dag.</div></div><div class="pill">10 MIN / DAG</div></header>
+<div class="panel" id="globalStudyFilters" style="margin-top:0;padding:13px 15px">
+  <div class="topline"><strong>Välj nivå & tema</strong><span class="sub" id="globalDeckInfo">Alla ord</span></div>
+  <div class="row" style="gap:8px;align-items:center">
+    <div style="flex:1"><label for="levelSelect"><strong>Nivå</strong></label><select id="levelSelect" onchange="applyStudyFilters()"><option value="all">Alla nivåer</option><option value="A1">A1 · Nybörjare</option><option value="A2">A2 · Grundläggande</option><option value="B1">B1 · Medel</option><option value="B2">B2 · Avancerad</option></select></div>
+    <div style="flex:1"><label for="themeSelect"><strong>Tema / situation</strong></label><select id="themeSelect" onchange="applyStudyFilters()"><option value="all">Alla teman</option></select></div>
+  </div>
+  <button class="secondary" style="width:100%;padding:10px" onclick="startNewRandomSession()">Slumpa nytt träningspass ↻</button>
+</div>
 
 <section id="home" class="view active">
   <div class="tag">Din resa börjar här</div><h1>Shalom! שלום</h1><p class="sub">Ordlista: <strong>250 A1-poster</strong> · modern israelisk hebreiska</p><p class="lead">Bygg ditt hebreiska ordförråd med 250 A1-ord.</p>
@@ -44,14 +52,7 @@ select{width:100%;border:1px solid #30415b;border-radius:13px;padding:13px;backg
 
 <section id="learn" class="view">
   <div class="tag">Lär dig nya ord</div><h1>Välj din lektion</h1><p class="lead">Välj nivå och situation. Varje pass blandas automatiskt.</p>
-  <div class="panel">
-    <label for="levelSelect"><strong>Språknivå</strong></label>
-    <select id="levelSelect" onchange="applyStudyFilters()"><option value="all">Alla nivåer</option><option value="A1">A1 · Nybörjare</option><option value="A2">A2 · Grundläggande</option><option value="B1">B1 · Medel</option><option value="B2">B2 · Avancerad</option></select>
-    <label for="themeSelect"><strong>Tema / situation</strong></label>
-    <select id="themeSelect" onchange="applyStudyFilters()"><option value="all">Alla teman</option></select>
-    <button class="primary" style="margin-top:8px" onclick="startNewRandomSession()">Slumpa nytt träningspass ↻</button>
-    <div class="sub" id="deckInfo" style="margin-top:9px">Ord i urvalet: 0</div>
-  </div>
+  <div class="sub" id="deckInfo" style="margin:0 0 12px">Ord i urvalet: 0</div>
   <p class="lead">Vänd kortet och testa vad du minns.</p>
   <div class="panel" id="flashPanel">
     <div class="topline"><span class="tag" id="wordCategory">HÄLSNINGAR</span><span class="sub" id="wordIndex">1 / 20</span></div>
@@ -64,7 +65,7 @@ select{width:100%;border:1px solid #30415b;border-radius:13px;padding:13px;backg
 </section>
 
 <section id="practice" class="view">
-  <div class="tag">Aktiv träning</div><h1>Testa dig själv</h1><p class="lead">Blanda frågetyper för att verkligen lära dig orden.</p>
+  <div class="tag">Aktiv träning</div><h1>Testa dig själv</h1><p class="lead">Quizet använder nivån och temat du valt ovan.</p>
   <div class="panel">
     <div class="topline"><span class="tag" id="quizMode">HEBREISKA → SVENSKA</span><span class="sub" id="quizProgress">Fråga 1</span></div>
     <div class="hebrew" id="quizPrompt">תודה</div><button class="audio-btn" id="quizAudioBtn" onclick="speakQuizPrompt()"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Lyssna</button><div class="audio-note" id="quizAudioNote" aria-live="polite"></div>
@@ -2136,9 +2137,36 @@ function updateStats(){
 function showView(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));(btn||document.querySelector('[data-view="'+id+'"]')).classList.add('active')}
 let wi=0,revealed=false;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// Hebrew audio: use the device's Hebrew (Israel) speech voice when available.
+function speakHebrew(text, noteId){
+  const note=document.getElementById(noteId);
+  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+    if(note) note.textContent='Ljud stöds inte i den här webbläsaren. Öppna appen i Safari.';
+    return;
+  }
+  const clean=String(text||'').trim();
+  if(!clean){if(note)note.textContent='Det finns inget ljud att spela upp.';return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(clean);
+  utterance.lang='he-IL';
+  utterance.rate=0.82;
+  utterance.pitch=1;
+  const voices=window.speechSynthesis.getVoices();
+  const hebrewVoice=voices.find(v=>/^he(-|_)?il$/i.test(v.lang)) || voices.find(v=>/^he\b/i.test(v.lang));
+  if(hebrewVoice) utterance.voice=hebrewVoice;
+  if(note) note.textContent=hebrewVoice?'Spelar hebreiskt uttal…':'Använder iPhones hebreiska standardspråk…';
+  utterance.onend=()=>{if(note)note.textContent='';};
+  utterance.onerror=()=>{if(note)note.textContent='Kunde inte spela upp ljud. Kontrollera att en hebreisk röst finns installerad på iPhone.';};
+  window.speechSynthesis.speak(utterance);
+}
+function speakCurrentWord(){const w=studyDeck[studyPos];if(w)speakHebrew(w.he,'wordAudioNote');}
+function speakExample(){const w=studyDeck[studyPos];if(w)speakHebrew(w.ex,'wordAudioNote');}
+function speakQuizPrompt(){if(current && mode==='he-sv')speakHebrew(current.he,'quizAudioNote');}
+if('speechSynthesis' in window){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
+
 function initThemeOptions(){const sel=document.getElementById('themeSelect');themes.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o)});applyStudyFilters()}
 function filteredWords(){const l=document.getElementById('levelSelect')?.value||'all',t=document.getElementById('themeSelect')?.value||'all';return words.filter(w=>(l==='all'||w.level===l)&&(t==='all'||w.theme===t))}
-function applyStudyFilters(){studyDeck=shuffle(filteredWords().slice());studyPos=0;document.getElementById('deckInfo').textContent='Ord i urvalet: '+studyDeck.length;renderWord()}
+function applyStudyFilters(){studyDeck=shuffle(filteredWords().slice());studyPos=0;const n=studyDeck.length;document.getElementById('deckInfo').textContent='Ord i urvalet: '+n;document.getElementById('globalDeckInfo').textContent=n+' ord valda';renderWord();renderReview();if(document.getElementById('practice').classList.contains('active'))newQuestion()}
 function startNewRandomSession(){applyStudyFilters();if(!studyDeck.length){alert('Inga ord finns i den kombinationen ännu. Välj ett annat tema eller en annan nivå.');return}showView('learn');state.sessions++;save()}
 function renderWord(){if(!studyDeck.length)studyDeck=shuffle(filteredWords().slice());if(!studyDeck.length)return;wi=studyDeck[studyPos]??0;let w=studyDeck[studyPos];document.getElementById('wordCategory').textContent=w.theme+' · '+w.level;document.getElementById('wordIndex').textContent=(studyPos+1)+' / '+studyDeck.length;document.getElementById('wordHebrew').textContent=w.he;document.getElementById('wordAudioNote').textContent='';document.getElementById('wordMeaning').textContent=w.sv;document.getElementById('wordExampleHe').textContent=w.ex;document.getElementById('wordExampleSv').textContent=w.exsv;document.getElementById('wordAnswer').classList.add('hidden');document.getElementById('rateBtns').classList.add('hidden');document.getElementById('revealBtn').classList.remove('hidden');revealed=false}
 let mode='he-sv',current=null,answered=false;
@@ -2155,7 +2183,7 @@ function newQuestion(){
 }
 function answerQuiz(he){if(answered)return;answered=true;let ok=he===current.he;state.answered++;if(ok)state.correct++;if(!state.seen.includes(current.he))state.seen.push(current.he);document.getElementById('quizFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Rätt! כל הכבוד':'Inte riktigt. Rätt svar är '+current.he+' ('+current.sv+').'}</div>`;document.querySelectorAll('#quizChoices button').forEach(b=>b.disabled=true);document.getElementById('nextQuiz').classList.remove('hidden');save()}
 function checkTyping(){let val=document.getElementById('typeInput').value.trim().replace(/\s/g,'');let target=words.find(w=>w.sv==='tack');let ok=val===target.he;document.getElementById('typeFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Helt rätt!':'Försök igen. Svaret är '+target.he+'.'}</div>`}
-function renderReview(){let el=document.getElementById('reviewList');if(!state.review.length){el.textContent='Inga ord ännu. Markera ord som svåra under inlärningen.';return}el.innerHTML=state.review.map(he=>{let w=words.find(x=>x.he===he);return w?`<div class="listitem"><div><div class="he">${w.he}</div><div class="sub">${w.sv}</div></div><button class="smallbtn" onclick="removeReview('${w.he}')">Kan nu ✓</button></div>`:''}).join('')}
+function renderReview(){let el=document.getElementById('reviewList');let eligible=filteredWords();let reviewWords=state.review.filter(he=>eligible.some(w=>w.he===he));if(!reviewWords.length){el.textContent=state.review.length?'Inga repetitionsord matchar vald nivå och tema.':'Inga ord ännu. Markera ord som svåra under inlärningen.';return}el.innerHTML=reviewWords.map(he=>{let w=words.find(x=>x.he===he);return w?`<div class="listitem"><div><div class="he">${w.he}</div><div class="sub">${w.sv}</div></div><button class="smallbtn" onclick="removeReview('${w.he}')">Kan nu ✓</button></div>`:''}).join('')}
 function removeReview(he){state.review=state.review.filter(x=>x!==he);if(!state.known.includes(he))state.known.push(he);save()}
 initThemeOptions();newQuestion();updateStats();
 </script>
